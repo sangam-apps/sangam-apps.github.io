@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchers guide</title>
+<style>
+:root{--bg:#fbfbfd;--panel:#fff;--ink:#1d1d1f;--ink2:#515154;--line:#e3e3e8;--acc:#0a6cff;--acc2:#b84df0;--tip:#eef5ff;--warn:#fff4e5;--code:#f2f2f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d10;--panel:#17171b;--ink:#f2f2f5;--ink2:#a1a1a8;--line:#2a2a31;--acc:#4f9bff;--acc2:#c77dff;--tip:#13233d;--warn:#33240f;--code:#222228}}
+:root[data-theme="dark"]{--bg:#0d0d10;--panel:#17171b;--ink:#f2f2f5;--ink2:#a1a1a8;--line:#2a2a31;--acc:#4f9bff;--acc2:#c77dff;--tip:#13233d;--warn:#33240f;--code:#222228}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1280px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line)}
+nav b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin:18px 0 6px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:4px 8px;border-radius:8px;font-size:15px}
+nav a:hover{background:var(--code)}
+main{padding:40px clamp(16px,4vw,64px) 80px;min-width:0}
+header.hero{padding:10px 0 24px;border-bottom:1px solid var(--line);margin-bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:28px;margin:56px 0 8px;letter-spacing:-.01em;scroll-margin-top:16px}
+h3{font-size:20px;margin:30px 0 6px;scroll-margin-top:16px}
+.lead{font-size:19px;color:var(--ink2);max-width:780px}
+a{color:var(--acc)}
+.path{font-weight:600;white-space:nowrap}
+q.say{quotes:"“" "”";font-style:italic;background:var(--code);padding:1px 6px;border-radius:6px}
+.tip,.warn{border-radius:12px;padding:12px 16px;margin:16px 0}
+.tip{background:var(--tip)}.warn{background:var(--warn)}
+.tip b:first-child,.warn b:first-child{display:block;margin-bottom:2px}
+figure{margin:18px 0;max-width:900px}
+figure img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;max-width:1100px}
+.pair figure{margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h4{margin:0 0 4px}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+.tbl{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600}
+ol li,ul li{margin:4px 0}
+code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:12px 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);columns:2;padding:16px}nav b{break-after:avoid}}
+@media (max-width:480px){nav{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents">
+  <b>Start here</b>
+  <a href="#what">What a watcher is</a>
+  <a href="#first">Your first watcher</a>
+  <a href="#ways">More ways to make one</a>
+  <a href="#varun">Example: messages from Varun</a>
+  <a href="#road">On the road (Google Maps)</a>
+  <b>What it watches</b>
+  <a href="#templates">The templates</a>
+  <a href="#kinds">What it tells you about</a>
+  <b>Being told</b>
+  <a href="#told">How you're told</a>
+  <a href="#filters">When not to tell</a>
+  <a href="#actions">And then: actions</a>
+  <a href="#history">The change history</a>
+  <b>Looking after them</b>
+  <a href="#list">The Watchers list and editing</a>
+  <a href="#wrong">When something goes wrong</a>
+  <a href="#where">Where they run</a>
+  <a href="#hooks">Webhooks</a>
+  <a href="#sangam">One Attention view with CamGen</a>
+  <b>Reference</b>
+  <a href="#say">Things you can say</a>
+  <a href="#privacy">Privacy and manners</a>
+</nav>
+<main>
+<header class="hero">
+  <h1>Watchers</h1>
+  <p class="lead">A watcher keeps an eye on something for you (new mail, a chat, a price, a page, a folder on your Mac) and tells you only when there's news. It checks on its own, again and again, and stays quiet the rest of the time.</p>
+</header>
+
+<h2 id="what">What a watcher is</h2>
+<p>Think of a watcher as an agent task that runs on its own schedule. It reads something: a list (mail, chats, posts), part of a web page, a price, a feed, a folder on your Mac, or a window. It compares that with what it saw last time. When something new or different turns up, you get a <b>👁 card</b> on the Agent screen, a quiet notification, and, when it matters, the assistant says it aloud.</p>
+<figure><img src="img/watchers/agent.jpg" alt="The Agent screen with watch cards: a WhatsApp message from Mom, an order from a webhook, a moved meeting and a new mail" loading="lazy"><figcaption>The Agent screen: each 👁 card is a watcher's news, with <b>Check now</b> and <b>Watchers</b>. The <b>👁 Watchers</b> button at the top right opens the list.</figcaption></figure>
+<div class="tip"><b>Watchers run in NaoMuse on your Mac</b>Like tasks, they use the agent browser with your sign-ins, so they can see your Outlook, Slack, Teams, WhatsApp and X. DriveGen on your phone gets their news as cards (see <a href="#where">Where they run</a>).</div>
+
+<h2 id="first">Your first watcher, in a minute</h2>
+<ol class="steps">
+  <li>On the Agent screen, tap <span class="path">👁 Watchers</span>, then <span class="path">+ New watcher</span>. (Also in <span class="path">Settings › Assistant › Watchers</span>.)</li>
+  <li>Pick what to watch. Templates are grouped: Slack, Teams, Outlook, WhatsApp, X, Web pages, Shopping, Travel, Work, Life, News and money, Media, On this Mac.</li>
+  <li>Answer its question (a product's address, a person's name, a channel…), choose <b>how often</b> and <b>how to tell you</b>.</li>
+  <li>Tap <span class="path">Check and save</span>. It reads once to learn what's there now, so it won't tell you about things that were already there.</li>
+</ol>
+<div class="pair">
+  <figure><img src="img/watchers/new.jpg" alt="The New watcher sheet listing templates for Slack, Teams and Outlook" loading="lazy"><figcaption>+ New watcher: the templates.</figcaption></figure>
+  <figure><img src="img/watchers/form-amazon.jpg" alt="The Amazon price drop form: the product's address, when to tell, how often, notification, voice, digest, record changes, only tell me if" loading="lazy"><figcaption>A template's form (here Amazon: price drop).</figcaption></figure>
+</div>
+<figure><img src="img/watchers/watching.jpg" alt="The Watching confirmation: Headphones back in stock (Amazon), every hour, now: In stock" loading="lazy"><figcaption>After <b>Check and save</b>: what it reads now, and how often it checks.</figcaption></figure>
+<div class="tip"><b>Want to try one without your accounts?</b>Turn on <span class="path">Agent › Library › Settings › Use the practice sites</span>. The Slack, Teams, Outlook, WhatsApp and X templates then watch made-up copies of those sites, and the Amazon and Flipkart templates watch a practice shop. Nothing real is read or sent.</div>
+
+<h2 id="ways">More ways to make one</h2>
+<h3>Say it</h3>
+<p>Say (or type) what you want: <q class="say">tell me when the price of [a product's link] drops below 12000</q>, <q class="say">keep an eye on the news about Acme</q>, <q class="say">let me know when bitcoin goes above 90 lakh rupees</q>, <q class="say">notify me when ollama/ollama has a new release</q>. The assistant drafts the watcher and asks before saving it. Say <b>yes</b> and it reads once, as above. If it's missing something (which person? which page?), it opens the form instead.</p>
+<figure><img src="img/watchers/voice.jpg" alt="Saying tell me when the price drops below 12000; the assistant answers: I'll watch Amazon price, every hour, and tell you when it's below 12000. Shall I?" loading="lazy"><figcaption>By voice: the assistant drafts the watcher and asks “Shall I?”.</figcaption></figure>
+<h3>Tap what to watch on a page</h3>
+<p>Open any page in the agent browser and tap <span class="path">👁 Watch something here</span> in its bar (or <span class="path">+ New watcher › Watch something on a page</span> and give its address). Tap the part to watch: a list, a price, a status, a paragraph. NaoMuse suggests the kind from what you tapped (a list: new items; a number: a price; text: changes). You choose the line (<code>below 11000</code>, <code>drops 5%</code>) or the words.</p>
+<div class="pair">
+  <figure><img src="img/watchers/browser.jpg" alt="The agent browser showing a product page, with a Watch something here button in its bar" loading="lazy"><figcaption>The agent browser's <b>👁 Watch something here</b>.</figcaption></figure>
+  <figure><img src="img/watchers/pick.jpg" alt="The Watch this sheet: you picked 11,499, tell me when a number crosses a line, below 11000" loading="lazy"><figcaption>After tapping the price: the kind is suggested.</figcaption></figure>
+</div>
+<h3>What is in a folder, or new rows in a database</h3>
+<p><span class="path">+ New watcher › What is in a file or folder</span> follows PDFs, Word files, slides, spreadsheets and logs on this Mac, and what is added to the folder later. <span class="path">New rows in a database</span> follows a table in SQLite, PostgreSQL or MySQL, reading only. You see what would be read before you press <b>Add</b>; <b>What it found</b> lists the items, and <b>Why?</b> shows the page one came from. Photos, videos and recordings are read too: the words on a photo and what it shows; what is said in a video, the words on screen, and what each part shows (an item for about two minutes); what is said in a recording. Each keeps a snapshot for <b>Why?</b>: the photo, a page with the video's moments and words, or a page with the recording's wave and words. What a picture shows is said by the model on this Mac, and is added later if that model can't answer now. Where a photo was taken is never read. <b>How files are read…</b> in the form opens the recipes, one for each kind of file: change what is read, what the model is asked, and how an item is written; copy one for some files only (names like <i>meter*</i>); export and import them. Sangam Lens, SangamServe and Sangam Stage on a Mac share them. All of it works without internet, once macOS has the speech model of your language. Sangam Stage asks a model Sangam Lens or SangamServe has running, or one in Ollama that sees pictures. These come with Delight, are private, and need no internet for files and SQLite. If SangamServe runs on this Mac and knows the same folder, it reads it once for all your apps.</p>
+<h3>Teach it (pages behind a search or a tab)</h3>
+<p><span class="path">+ New watcher › Teach it</span>: the agent browser records what you do (type a search, open a tab), like <b>Teach me</b> for tasks. Then tap <span class="path">Watch this part</span> in the bar and tap what to watch. Each check repeats your steps first. Password, payment and one-time-code fields are never recorded.</p>
+<h3>From a task's card</h3>
+<p>A task's result card (one that only reads, like “Unread WhatsApp chats”) has <span class="path">👁 Watch this</span>. The task then runs on its own (every 30 minutes to start with), and you're told when its answer has something new. You can see this button in the picture under <a href="#actions">And then: actions</a>.</p>
+<h3>Paste one</h3>
+<p><span class="path">+ New watcher › Paste a watcher</span> takes a watcher as JSON: one a friend copied with <b>Copy as JSON</b>, or one an LLM wrote from the build prompt (<span class="path">Settings › Scripts &amp; tasks › Build with an LLM</span> has a watcher section). Watchers shared in your mesh arrive the same way (paused until you turn them on).</p>
+
+<h2 id="varun">Example: new messages from one person (Varun)</h2>
+<p>Two ways, both on WhatsApp Web here (the same works for Slack, Teams or Outlook). Sign in to WhatsApp in the agent browser once first (<span class="path">Agent › Library › Agent browser</span>; link your phone).</p>
+<div class="tip"><b>The quickest way needs no tapping</b><span class="path">+ New watcher › WhatsApp › New WhatsApp messages from someone</span>, type <b>Varun</b>, <b>Check and save</b>. The two ways below show how tapping and teaching work, for sites and cases without a template.</div>
+<h3>Way 1: tap his chat in the list</h3>
+<ol class="steps">
+  <li>Open WhatsApp in the agent browser and tap <span class="path">👁 Watch something here</span>. A bar says what to tap, with <b>Cancel</b>; what's under the pointer is outlined in red.</li>
+  <li>Tap <b>Varun's chat</b> in the list. The form already says <i>new items appear in a list</i>, <b>Only items with these words: Varun</b>, and names it <b>New from Varun</b>.</li>
+  <li><b>Check and save</b>. It watches the whole chat list and tells you when a new row has Varun in it, which is a new message from him. (A group whose latest message mentions “Varun” also matches; Way 2 avoids that.)</li>
+</ol>
+<div class="pair">
+  <figure><img src="img/watchers/varun-1-tap-bar.jpg" alt="The agent browser on WhatsApp with a bar: Tap what to watch: a chat, a list, a price, a paragraph, and Cancel" loading="lazy"><figcaption>The bar while it waits for your tap.</figcaption></figure>
+  <figure><img src="img/watchers/varun-2-tap-form.jpg" alt="Watch this: you picked Varun's chat; new items appear in a list; only items with these words: Varun; name: New from Varun" loading="lazy"><figcaption>After tapping Varun's chat: filled in for you.</figcaption></figure>
+</div>
+<h3>Way 2: Teach it to open his chat, then watch the messages</h3>
+<ol class="steps">
+  <li><span class="path">+ New watcher › Teach it</span>, address <code>https://web.whatsapp.com/</code>, <b>Start</b>. The bar says <b>Teaching</b>.</li>
+  <li>Click <b>Varun's chat</b>, as you would. It's recorded as “open the chat named Varun”, not “the first chat”, so it finds his chat wherever it is in the list.</li>
+  <li>Tap <span class="path">Watch this part</span> in the bar, then tap one of <b>his messages</b>. The form says <i>new items appear in a list</i> and names it <b>New in Varun</b>.</li>
+  <li><b>Check and save</b>. Each check opens Varun's chat and tells you about each new message in it, including ones you'd miss in the list (several in a row).</li>
+</ol>
+<div class="pair">
+  <figure><img src="img/watchers/varun-3-teach-steps.jpg" alt="Teaching: 1 step, after opening Varun's chat; the bar has Watch this part and Cancel" loading="lazy"><figcaption>Teaching: Varun's chat opened (1 step).</figcaption></figure>
+  <figure><img src="img/watchers/varun-4-teach-pick.jpg" alt="The bar: Tap what to watch (the messages, the list, the part), with Cancel" loading="lazy"><figcaption><b>Watch this part</b>: tap one of his messages.</figcaption></figure>
+</div>
+<div class="pair">
+  <figure><img src="img/watchers/varun-5-teach-form.jpg" alt="Watch this: you picked a message after 2 steps; new items appear in a list; name: New in Varun" loading="lazy"><figcaption>The form after teaching.</figcaption></figure>
+  <figure><img src="img/watchers/varun-6-card.jpg" alt="The Agent screen: a notification and a card, New in Varun: Booked the table for 8, see you there" loading="lazy"><figcaption>When Varun writes: a notification and a 👁 card.</figcaption></figure>
+</div>
+<div class="tip"><b>What to tap on WhatsApp</b>Tap his <b>chat in the list on the left</b> (anywhere on the row: his name, the preview, the time). Today's WhatsApp doesn't label its rows, so NaoMuse finds the row by its shape (a list of look-alike rows) and watches every row like it, keeping only those with his name. You don't need to tap a name exactly. If WhatsApp says it's <i>open in another window</i>, the agent browser presses <b>Use here</b> by itself (only one WhatsApp window works at a time, and both are the agent browser's own).</div>
+<div class="warn"><b>Way 2 opens his chat at every check</b>Opening a chat marks its messages as read, on your phone too, so Varun sees blue ticks and you lose the unread badge. For WhatsApp, prefer the template or Way 1, which only read the chat list. Way 2 suits sites where opening a page changes nothing (a channel, a feed, a search).</div>
+<p>Which to choose? <b>Way 1</b> is lighter (one page, no clicks each check) and sees his latest message without marking it read. <b>Way 2</b> sees every message in his chat, but marks them read. With either, add <b>Only tell me if…</b> (for example <q class="say">he needs an answer today</q>) or <b>Say it aloud: Always</b> in <b>Edit</b>.</p>
+
+<h2 id="road">On the road: lookahead, a faster way, leave by, and more</h2>
+<p>Four watchers in <span class="path">+ New watcher › On the road</span> read <b>Google Maps</b> on your Mac:</p>
+<ul>
+  <li><b>Lookahead: traffic and what's on the way</b>: every 5 minutes, from the start you chose and, once your phone is on the way, from where you are. It tells you when traffic adds 5 minutes or more, when it eases, when today is slower than your usual time for the trip, and <b>what's happening on the way</b>: accidents, jams, road works, closures, diversions, VIP movement, protests, strikes, processions, crowds, flooding, fallen trees, the weather. With each, <b>the other way</b> and its map. Works in any city.</li>
+  <li><b>A faster way</b>: when another route saves 5 minutes or more: “A faster way to Whitefield via NH44 saves 6 min”.</li>
+  <li><b>Be there by a time</b>: a trip you make on certain days (“work by 9:30 on weekdays”): “Leave by 8:52 for work at 9:30 (38 min with traffic)”, then “Leave now”.</li>
+  <li><b>Leave by</b>: your next meeting with a place (from your calendar), the drive from home, work or where you are, with traffic: “Leave by 2:10 for Acme review at 3:00”, then “Leave now”.</li>
+</ul>
+<p>How it knows where you are: while you drive, DriveGen sends your position and where it's navigating to your own Mac every 30 seconds (sealed, own devices only, not kept; turn it off in DriveGen's <span class="path">Settings › Location › Tell my Mac where I am while driving</span>). Set your <b>Home</b> and <b>Work</b> there too, for leave-by. The news comes back to your phone as a card and is said aloud; <b>Open in Google Maps</b> on the card opens the route.</p>
+<figure><img src="img/watchers/map-card.jpg" alt="A card: Traffic adds 12 min to Attibele: arriving about 10:40; 74 min via Hosur Rd, 12 min more than when you set off, accident reported near Bommanahalli; buttons Check now and Open in Google Maps" loading="lazy"><figcaption>What a map watcher tells you: a card (here on the Mac's Agent screen; on your phone too), said aloud when it matters. Others: “Traffic easing to Attibele: 62 min”, “Accident reported on your route to Attibele”, “A faster way to Attibele via NH 44 saves 6 min”, “Leave by 8:52 for work at 9:30”, then “Leave now”.</figcaption></figure>
+<h3>Looking ahead</h3>
+<figure><img src="img/watchers/lookahead-card.jpg" alt="A card: Protest: Hosur Road near Bommanahalli, on your way to Attibele; a map with your route in grey through an orange mark and the other way in blue; Or via Sarjapur - Marathahalli Rd: 59 min, 14 min longer, avoids it; buttons Take via Sarjapur - Marathahalli Rd and Google Maps" loading="lazy"><figcaption>What the lookahead watcher found on the way, the other way that avoids it, and its map: grey is your route, blue the other way, orange what was found. <b>Take via …</b> sends your navigation that way.</figcaption></figure>
+<p>Besides Google Maps, the lookahead watcher reads <b>the news</b> (Google News in your country and language, and GDELT), <b>posts</b> on Reddit and on X (sign in to X in the agent browser for X), <b>the weather</b> at the start, middle and end of the drive, and <b>your own feeds</b> (your city's traffic police, say: paste its RSS address in the watcher's form). The language model picks out what is about your drive: a road or area on it, or a place within about a kilometre of a route. It tells each thing once, with its source.</p>
+<p><b>Take it</b>: on the card, or say yes when your phone asks “Take Sarjapur Rd?”. If DriveGen is navigating, it re-routes that way; otherwise Google Maps opens and navigates that way.</p>
+<p>In the watcher's form, <b>Look ahead</b> turns each source on or off. <b>Last check</b> shows what it read and found, for example <i>looked ahead: Google News 40 · Reddit 6 · X: sign in to X in the agent browser to add posts</i> and <i>ahead: Protest near Hosur Road (City Times, new)</i>. The first check of a drive takes about a minute (it reads each route's turns); later ones a few seconds.</p>
+<h3>Along the way: fuel, the weather, the next town</h3>
+<p>Three more in <span class="path">+ New watcher › On the road</span>, for while you drive (they start once your phone is on the way):</p>
+<ul>
+  <li><b>Fuel or charging on the way</b>: petrol or diesel, CNG, or EV charging, found along the route ahead on Google Maps, with ratings and whether they're open. It tells you before a long stretch without one: “Last petrol pump for a while: HP, 3 km, 4.2★, open 24 hours” and “Next after that: 38 km”. Choose the least rating, how long a gap to warn about, and whether to hear the nearest one too.</li>
+  <li><b>Weather ahead</b>: the weather where you'll be when you get there: “Heavy rain where you'll be in about 30 min (near Hosur)”.</li>
+  <li><b>Next town</b>: about 15 minutes ahead: “Coming up: Hosur, about 15 min”, a line about it from Wikipedia, the weather there now, and a local headline.</li>
+</ul>
+<p>Weather ahead also tells you about <b>poor air</b> on the way (AQI above 150: keep the windows up) and when <b>sunset</b> comes before you arrive. Next town also tells you when you're about to <b>cross into another state or country</b>. Fuel shows how many <b>EV chargers are free</b> when Google Maps shows it.</p>
+<h3>And more on the road</h3>
+<ul>
+  <li><b>Food at meal times on the way</b>: at breakfast, lunch or dinner time, places rated 4★ or more (or what you set) near where you'll be: “Lunch on the way: Udupi Grand, 4.4★, 12 km ahead (about 15 min)”. Say what kind of food you like.</li>
+  <li><b>Parking near where I'm going</b>: about 15 minutes before you arrive, parking near your destination, open now, how far from it.</li>
+  <li><b>10 minutes away (tell someone)</b>: “9 min from Attibele: arriving about 3:42”, with a button that opens WhatsApp (to the number you set) or a message with “I'm about 9 minutes away from Attibele”. You press send; nothing is sent by itself.</li>
+  <li><b>Speed cameras ahead</b> and <b>Toll plazas ahead</b>: on the next 20 km (cameras) or 60 km (tolls), from OpenStreetMap, in any country. Google Maps doesn't give toll prices, so it names the plaza and how far.</li>
+  <li><b>Tomorrow's drive, the evening before</b>: between 18:00 and 22:00, for a trip you make tomorrow (where to, and when to be there): how long it takes at today's traffic, when to leave, the weather there at that time, and news of strikes, closures or events on the way.</li>
+</ul>
+<p>Your phone says these between turns, never over a turn coming up, a call or a question; the nice-to-know ones (the next town, food, parking) at most every 4 minutes.</p>
+<p><b>No Mac?</b> When DriveGen is navigating and none of your Macs can be reached, it looks ahead itself with open data: the weather ahead, the next town, and the last fuel for a while (from OpenStreetMap, without ratings). <span class="path">Settings › Location › Look ahead myself when no Mac is reachable</span>.</p>
+<h3>From, to and your own route rules</h3>
+<p>Each map watcher opens a form when you make it (and the same fields in <b>Edit</b>):</p>
+<ul>
+  <li><b>From</b> and <b>To</b>: tap a quick choice (<i>Where I am</i>, <i>Where I'm navigating to</i>, <i>Home</i>, <i>Work</i>, your saved places), or type any address or place and pick it from the list. The start can be anywhere, not just home or work.</li>
+  <li><b>Avoid tolls</b> and <b>Avoid highways</b>: Google Maps leaves those routes out.</li>
+  <li><b>Avoid roadworks and closures</b>: NaoMuse skips a route Google marks with construction, a closure or an accident.</li>
+  <li><b>Avoid roads</b> and <b>Prefer roads</b>: roads or places, comma-separated (“Old Madras Rd, Silk Board”). NaoMuse opens each route's turn-by-turn steps in Google Maps, so a road anywhere on the way counts, not just the one in “via”. A place Google doesn't name in the steps (a junction such as Silk Board) is found on the map and checked against the route's path: Last check says “Silk Board: on the way of Hosur Rd (180 m)”. A route with something you avoid is skipped; when every route has it, you're told about them all. A preferred road is told first when it is within a few minutes of the fastest. Google Maps can't do this. The steps are read once and kept for 12 hours, so the first check takes longer (up to a minute).</li>
+  <li><b>Only on</b> days and between times (for example weekdays 8:00–10:00): outside them the watcher rests.</li>
+</ul>
+<p><b>Last check</b> shows what it read, for example <i>routes: 26 min via Outer Ring Rd · 38 min via Old Madras Rd [skipped: along old madras]</i>.</p>
+<p><b>Places</b>: <span class="path">👁 Watchers › Places</span> keeps Home, Work and any other places you name (“Gym”, “Mum's”). They are the quick choices in the form. In DriveGen they are also in <span class="path">Settings › Location</span>, which is hidden in Stage mode; Watchers › Places works in every mode. Narrow roads aren't in Google's data, so that option will come later from OpenStreetMap.</p>
+
+<h2 id="templates">The templates</h2>
+<div class="pair">
+  <figure><img src="img/watchers/new-shopping.jpg" alt="Shopping templates: Amazon price drop and back in stock, Flipkart price drop and back in stock, any shop, a sale or coupon, a pre-order" loading="lazy"><figcaption>Shopping, then Travel.</figcaption></figure>
+  <figure><img src="img/watchers/new-mac.jpg" alt="On this Mac templates: a folder, a file, an app's window, a webhook, another watcher's news; and Watch something on a page, Teach it, Paste a watcher" loading="lazy"><figcaption>On this Mac, and the other ways to make one.</figcaption></figure>
+</div>
+<div class="tbl"><table>
+<tr><th>Group</th><th>Templates</th></tr>
+<tr><td>Slack</td><td>New mentions · new messages in a channel · new messages from someone · a search · direct messages (the DMs tab) · replies in threads</td></tr>
+<tr><td>Teams</td><td>New chats · new messages in a chat</td></tr>
+<tr><td>Outlook</td><td>New mail · new mail from someone · new mail about something (words)</td></tr>
+<tr><td>WhatsApp</td><td>New messages · new messages from someone</td></tr>
+<tr><td>X</td><td>Your timeline · an account's posts · a search · your mentions (your own account, every 30 minutes to start with)</td></tr>
+<tr><td>Web pages</td><td>A page changes · words appear on a page</td></tr>
+<tr><td>Shopping</td><td><b>Amazon</b>: price drop, back in stock · <b>Flipkart</b>: price drop, back in stock · <b>any shop</b>: price drop, back in stock (the language model reads the price) · a sale or coupon appears · a pre-order opens</td></tr>
+<tr><td>Travel</td><td>Flight price · flight status and gate · appointment slots (visa, passport) · hotel price · train seat availability</td></tr>
+<tr><td>Work</td><td>Calendar: a meeting moved, added or cancelled · GitHub items assigned to me · a GitHub build failed · a status page shows an incident · a competitor's pricing page changes · new reviews · a shared document changed</td></tr>
+<tr><td>Life</td><td>Parcel status · tickets on sale · new apartment listings · new jobs on a careers page · school or society notices · results published</td></tr>
+<tr><td>News and money</td><td>A topic or company in the news · a stock crosses a price · a crypto coin crosses a price · a government tender or circular · a software release</td></tr>
+<tr><td>Media</td><td>A YouTube channel's new videos · a podcast's new episodes · a subreddit · a Hacker News mention · a blog's new posts (NaoMuse finds its feed)</td></tr>
+<tr><td>On the road</td><td>Lookahead: traffic and what's on the way · a faster way · be there by · leave by (my next meeting) · fuel or charging on the way · weather ahead · next town · food at meal times · parking near where I'm going · 10 minutes away · speed cameras · toll plazas · tomorrow's drive</td></tr>
+<tr><td>On this Mac</td><td>New or changed files in a folder · a file changes · an app's window (words appear, or it changes) · a webhook · when another watcher has news</td></tr>
+</table></div>
+<p>Some templates (apartment listings, jobs, reviews, notices, tenders) open the page and ask you to tap one item, because every site lays its list out differently.</p>
+<p><b>Templates as files.</b> Every template is readable JSON, not code. <span class="path">+ New watcher › Templates as files</span> lists them: <b>JSON</b> shows one to change (yours, with the same id, is used instead of the built-in one; <b>Reset</b> brings that back), <b>Copy</b> starts a new one from it, <b>Hide</b> takes one you never use out of the list (<b>Show again</b> brings it back), and <b>Export</b> / <b>Import a file…</b> move them between computers. In a template, <code>{{board}}</code> is what was typed in the box named <i>board</i>, <code>{{board|jobs}}</code> uses <i>jobs</i> when the box is empty, and <code>{{board:uri}}</code> makes it safe for an address (other filters: <code>lower</code>, <code>trim</code>, <code>host</code>, <code>first</code>, <code>cut40</code>…).</p>
+<div class="tip"><b>When a site changes its layout</b>Sites redesign: in November 2026 Slack moved its Activity list (and dropped the channel list from that page). When that happens, <b>Diagnose the page</b> (from the watcher's Edit) and send the file: the template gets fixed, and a watcher you made from it picks up the fix by itself on its next check (its Last check says it found the list again). The Slack mention watcher now also chooses Activity's <b>Mentions</b> filter when Slack shows one.</div>
+<div class="tip"><b>Slack channels and people, whichever tab Slack is on</b>Slack has several tabs (Home, DMs, Activity…) and opens on the one you used last, so a channel watcher doesn't click the sidebar: the first time, it uses Slack's <b>Jump to</b> (Cmd+K, the name, Enter) and keeps the address Slack goes to; after that it opens that channel or conversation directly. Last check says “found “sales” with Jump to”. Older channel watchers switch to this by themselves.</div>
+<div class="tip"><b>One window per site</b>All your Slack watchers share one Slack window in the agent browser, all your Outlook ones one Outlook window, and so on. Each check reads the window as it is (the site keeps it up to date) instead of loading it again; a Slack channel watcher moves to its channel inside that window with Jump to. Each window is loaded afresh about every 45 minutes. On a Worker the windows stay open the same way, so a Worker for your Slack watchers keeps one Slack open all day.</div>
+<div class="tip"><b>Live watchers and busy pages</b>A live watcher checks when its page changes. Pages that keep redrawing themselves (Outlook's mail list) are checked at most every 30 seconds, and less often (up to every 8 minutes) while the changes bring nothing new, and they're read where they are, not reloaded. Map watchers on live check every 5 minutes.</div>
+<div class="tip"><b>Amazon and Flipkart, when the shop changes its page</b>The price is read from the page's usual place. If the shop redesigns its page and that stops working, the language model reads the price from the whole page instead, so the watcher keeps going.</div>
+
+<h2 id="kinds">What it tells you about</h2>
+<div class="tbl"><table>
+<tr><th>Tell me when…</th><th>Example</th><th>Told</th></tr>
+<tr><td>New items appear in a list</td><td>New mail, a chat, a post, a file</td><td>Once per item. A row that only changed its time or unread count, or that you've read since, isn't new. With <b>Also tell me what's gone or moved</b> you also hear what disappeared, and a calendar meeting at a new time is told as <i>moved</i>.</td></tr>
+<tr><td>Items disappear</td><td>A listing is taken down</td><td>Once per item</td></tr>
+<tr><td>It changes</td><td>A policy page, a parcel's status</td><td>With the lines that changed: Now… / Was… (a clock or date moving doesn't count)</td></tr>
+<tr><td>A number crosses a line, or moves</td><td><code>below 11000</code> · <code>above 3000</code> · <code>drops</code> · <code>drops 5%</code> · <code>moves 3%</code></td><td>A line: once when it crosses, again only after it has gone back. A move: each time it happens.</td></tr>
+<tr><td>How many there are crosses a line</td><td><code>above 3</code> open tickets</td><td>Once when it crosses</td></tr>
+<tr><td>Some words appear</td><td><code>in stock||available</code> (<code>||</code> between choices)</td><td>Once when they appear</td></tr>
+<tr><td>A pattern matches</td><td><code>gate [A-Z]\d+</code> (for those who know regular expressions)</td><td>Once when it matches</td></tr>
+<tr><td>It appears / disappears</td><td>A “Book now” button</td><td>Once</td></tr>
+<tr><td>It looks different</td><td>A chart or a map (a small picture of it is compared)</td><td>When it differs by more than a set percentage (8% to start with)</td></tr>
+<tr><td>Nothing has changed for too long</td><td>A status page that should update daily (minutes, e.g. <code>1440</code>)</td><td>Once, until it changes again</td></tr>
+</table></div>
+
+<h2 id="told">How you're told</h2>
+<div class="two">
+  <div class="card"><h4>👁 A card</h4><p>On the Agent screen and in the timeline, with <b>Check now</b> and <b>Watchers</b>.</p></div>
+  <div class="card"><h4>A quiet notification</h4><p>A short note at the top, wherever you are. It never switches screens.</p></div>
+  <div class="card"><h4>Said aloud</h4><p><b>When it's important</b> (the default), <b>Always</b> or <b>Never</b>, in the assistant's own voice: the 3D assistant waves, then speaks with its lips moving. Never while you're presenting or in a conversation.</p></div>
+  <div class="card"><h4>On your phone</h4><p>A card in DriveGen; when the phone is away, a notification through the SangamServe hive that says only “a watcher found something new”.</p></div>
+  <div class="card"><h4>The daily digest</h4><p>At 18:00, one card sums up what your watchers saw that day (written by the language model).</p></div>
+  <div class="card"><h4>Quiet hours</h4><p>22:00–07:00: no notifications or voice. Cards and the digest still come.</p></div>
+</div>
+<p><b>Only tell me if…</b> (on every watcher's form): a rule in your own words, such as <q class="say">it's from a customer, or needs me today</q> or <q class="say">it's from family and sounds urgent</q>. The language model reads each piece of news against your rule, and what it remembers about you, and decides whether it matters and whether it's worth saying aloud. The rest is skipped.</p>
+<p>Change the digest time and the quiet hours in <span class="path">👁 Watchers › Digest and quiet hours</span>.</p>
+
+<h2 id="filters">When not to tell</h2>
+<p>In a watcher's <b>Edit</b>, under <i>When not to tell</i>:</p>
+<ul>
+  <li><b>Ignore lines with</b>: words that mark noise (an ad, a “last updated” line); <code>||</code> between them.</li>
+  <li><b>Only from</b> / <b>Not from</b>: people's names, for lists of messages.</li>
+  <li><b>At most once per</b> so many minutes: news in between is still recorded, but not told.</li>
+  <li><b>Only after it holds for</b> so many checks: no flapping when a price bounces around a line.</li>
+  <li><b>While I'm presenting, keep it for later</b> (on to start with): news waits until your presentation ends, then comes together in one card.</li>
+</ul>
+<figure><img src="img/watchers/edit-filters.jpg" alt="The edit sheet: ignore lines with, only from, not from, at most once per 10 minutes, only after it holds for 1 check, keep it for later while presenting, how to tell me, only tell me if it's from family and sounds urgent" loading="lazy"><figcaption>When not to tell, and how to tell you.</figcaption></figure>
+<div class="tip"><b>Check for noise</b>In <b>Edit</b>, <span class="path">Check for noise (1 minute)</span> reads the page twice, a minute apart. Anything that changed on its own (a clock, a rotating ad) is listed, and you tick what to ignore from then on.</div>
+
+<h2 id="actions">And then: actions</h2>
+<p>A watcher can do something when it has news (in <b>Edit</b>, under <i>And then</i>):</p>
+<ul>
+  <li><b>Run a task</b>: tasks that only read or tell run straight away. Tasks that act (send, reply, book) ask you first, as always. Inputs can carry the news: <code>{headline}</code>, <code>{item}</code>, <code>{detail}</code>, <code>{value}</code>.</li>
+  <li><b>Run a script</b>: it asks first if the script can act on things (type, click, run a command on the Mac).</li>
+  <li><b>Start a watcher</b>: turn on another, paused, watcher.</li>
+</ul>
+<div class="pair">
+  <figure><img src="img/watchers/edit-actions.jpg" alt="The And then section: Run the task Unread WhatsApp chats, and pickers to add a task, a script or a watcher; Share in the mesh; Save, Check for noise, Show history, Copy as JSON" loading="lazy"><figcaption>Here, a WhatsApp message from Mom runs “Unread WhatsApp chats”.</figcaption></figure>
+  <figure><img src="img/watchers/action.jpg" alt="The Agent screen: the Unread WhatsApp chats card the action produced (with Watch this), below it the watcher's card" loading="lazy"><figcaption>The watcher's card, and the card from the task it ran.</figcaption></figure>
+</div>
+<p><b>Chains</b>: the template <span class="path">On this Mac › When another watcher has news</span> makes a watcher whose items are another watcher's news. Give it actions, or a rule of its own (“only tell me if…”).</p>
+
+<h2 id="history">The change history</h2>
+<p>Tick <b>Record changes</b> on any watcher (price templates have it on): every piece of news is written to a CSV file on your Mac (time, watcher, headline, value, items). <span class="path">Edit › Show history</span> opens it in the <b>data widget</b>: a table, and a line chart when there's a value, like a price over the weeks.</p>
+<figure><img src="img/watchers/history.jpg" alt="The data widget showing a headphones price falling from 12,999 to 11,499 over a week, with the rows below" loading="lazy"><figcaption>A price history in the data widget.</figcaption></figure>
+
+<h2 id="list">The Watchers list and editing</h2>
+<p><span class="path">👁 Watchers</span> lists each watcher: when it last checked, how many items it saw, when it last had news, and when it checks next. Each one has <b>Edit</b>, <b>Check now</b>, <b>Pause</b>/<b>Resume</b> and <b>Delete</b>.</p>
+<div class="pair">
+  <figure><img src="img/watchers/list.jpg" alt="The Watchers list: WhatsApp from Mom, New mail, Calendar changes, Headphones price, News, Invoices folder, each with Edit, Check now, Pause, Delete" loading="lazy"><figcaption>The Watchers list.</figcaption></figure>
+  <figure><img src="img/watchers/edit.jpg" alt="The top of the edit sheet: its name, the address, what it reads, only lines with these words, tell me when, the line" loading="lazy"><figcaption>Edit: what it reads and what it tells you about.</figcaption></figure>
+</div>
+<p>Changing what a watcher reads (its address, its part, its kind) gives it a fresh start: it reads once and tells you only about what's new from then on. <b>Copy as JSON</b> copies it to share. <b>Share in the mesh</b> offers it to your mesh; others get a copy that runs with their own sign-ins.</p>
+
+<p><b>As files.</b> <b>Export all</b> (under the list) saves every watcher in one readable JSON file, to keep, move to another computer, or change in a text editor; <b>Import a file…</b> brings such a file (or one watcher) back, each checked: one without a name or an address is left out and said. <b>JSON</b> on a watcher shows its settings as JSON to change there; what it has found so far stays.</p>
+<p><b>Files on this Mac.</b> In the Mac app, every watcher's settings (and your templates) are also kept as one readable JSON file each, in NaoMuse's folder: <span class="path">Watchers › Files on this Mac</span>. They are locked, so another app can't change or delete them by mistake; every version is kept, and if something else changes one it is put right and shown here with <b>Undo</b>. <b>Edit files by hand…</b> unlocks them for 15 minutes; press <b>Done editing</b> and what you changed comes into NaoMuse (a file left broken is put back). If NaoMuse's own storage is ever cleared, your watchers come back from these files by themselves.</p>
+
+<h2 id="wrong">When something goes wrong</h2>
+<h3>Signed out</h3>
+<p>A watcher that lands on a sign-in page pauses and leaves a card: <b>Sign in</b> opens that site in the agent browser (or <b>Sign in from here</b> for one running on a Worker). Sign in, then tap <b>Check now</b>; it carries on. A robot check is handled the same way.</p>
+<h3>The site moved things around</h3>
+<p>A part you picked by tapping keeps several ways to find it again. When the first stops working, the next one that works is kept (🩹 in the list). A watcher made from a template also tries that template's current way of reading the site, so fixes to the templates (when a site changes) reach watchers you made earlier, without recreating them. If none work, it looks for the part's words on the page, then asks the on-device screen model to find it. Then it asks you once:</p>
+<figure><img src="img/watchers/card-confirm.jpg" alt="A card: I lost what it watches; is this it? Acme Noise-Cancelling Headphones, Black (found by its words), with Yes, that's it and No, I'll pick it" loading="lazy"><figcaption><b>Yes, that's it</b> keeps the new place; <b>No, I'll pick it</b> opens the page for you to tap it again.</figcaption></figure>
+<p>If even that fails, the card says <b>Pick it again</b>.</p>
+<h3>App windows</h3>
+<p>Watching another app's window needs <b>Screen Recording</b> for NaoMuse. The first time, NaoMuse asks. If it was turned down, the watcher pauses with a card that offers <b>Ask me again</b> or <b>Open System Settings</b> (<span class="path">Privacy &amp; Security › Screen Recording</span>).</p>
+<h3>Finding out why</h3>
+<ul>
+  <li><b>Last check</b> (in a watcher's <b>Edit</b>, and on the “Couldn't read it” sheet): each step of its last check in plain words, for example opened in 1.3 s, pressed Use here, which ways of finding the part matched and how many, how many it kept, news or nothing new, or where it stopped.</li>
+  <li><b>Diagnose the page</b> (Edit, the “Couldn't read it” sheet, or 🩺 in the agent browser's bar): saves the page's <i>structure</i>, with every word replaced by its shape (“Varun 10:05” becomes “Aaaaa 99:99”), and how each of its watchers' selectors fares on it, to a file in <code>~/Library/Application Support/StudioGen/diagnostics/</code>. Nothing the page says is in it, so it's safe to send to whoever helps you fix a watcher.</li>
+  <li><b>🔎 in the agent browser's bar</b>: type a selector (<code>||</code> between choices, or <code>rows-in:#container</code>) and see what it matches, outlined on the page, with the first lines.</li>
+  <li><b>The debug log</b>, when it's on (<span class="path">Settings › System › Debug log</span>), is also written to <code>~/Library/Logs/StudioGen/debug.log</code>.</li>
+</ul>
+<h3>Checks that fail</h3>
+<p>A page that doesn't answer is tried again after 5 minutes, then 15, then an hour, never hammering the site. The reason shows in the list (⚠️).</p>
+
+<h2 id="where">Where they run</h2>
+<div class="two">
+  <div class="card"><h4>This Mac</h4><p>In NaoMuse's agent browser, with your sign-ins. It always leaves one of the 3 browser slots free for what you ask.</p></div>
+  <div class="card"><h4>A Worker</h4><p>With a Worker in your mesh (<span class="path">Mesh › Workers</span>), the form has <b>Runs on</b>. A Worker is always on and keeps its own sign-ins. Its news comes back to your Mac sealed, and the SangamServe hive keeps it while the Mac sleeps. <b>Check now</b>, <b>Pause</b> and <b>Delete</b> reach it.</p></div>
+  <div class="card"><h4>Your phone</h4><p>DriveGen gets each piece of news as a card (untick <b>On my phone too</b> to stop). <span class="path">Settings › Assistant › Watchers</span> there shows your Mac's watchers, with Check now and Pause.</p></div>
+</div>
+<p><b>After an update or a restart</b>, watchers carry on by themselves: their first checks come within a minute, and what arrived while NaoMuse was off is told then. Paused ones (signed out, say) stay paused until you act on their card. <b>Closing NaoMuse's window</b> keeps it running in the menu bar, and watchers keep checking (a little less often while it's hidden); <b>Quit</b> (⌘Q) stops them. To have them running after you restart your Mac, tick <b>Start at login</b> in NaoMuse's menu-bar menu (it then starts hidden, with watchers running).</p>
+<p><b>Pause AI</b> (<span class="path">Settings › Pause AI</span>, or <b>Pause AI on this Mac</b> in the menu-bar menu): for an hour, four hours or until you resume. It is one switch for every app on the Mac: CamGen and SangamServe pause too, and pausing or resuming in any of them does the same here. While it is on, watchers on this Mac don't check, what NaoMuse would learn from a conversation waits, and the built-in model gives its memory back. Nothing is lost: after you resume, watchers that were due check within a minute.</p>
+<p><b>Live</b> (in <i>How often</i>) keeps the page open in a hidden browser. The page itself says when the watched part changes, so you hear within a few seconds instead of on a schedule. That costs memory, so keep live watchers for chats, or put them on a Worker.</p>
+
+<h2 id="hooks">Webhooks</h2>
+<p><span class="path">On this Mac › A webhook</span> gives you an address on your SangamServe hive (your always-on SangamServe). Whatever another service POSTs to it (a form, a shop's order notice, a home-automation event, up to 16 KB) becomes a 👁 card within seconds, even if it arrives while your Mac is asleep (it's kept for a week). The address is shown in the watcher's <b>Edit</b>. Anyone with the address can post to it, so share it only with the service that needs it.</p>
+<div class="warn"><b>Needs SangamServe's hive</b>Webhooks come in through your SangamServe hive (join its mesh in Settings › Connections › Pipeline server). For outside services it must be reachable from the internet: your always-on SangamServe is. Without a hive, the webhook template says so. Your webhooks are listed in SangamServe › Hive.</div>
+
+<h2 id="sangam">One Attention view with CamGen</h2>
+<p><b>SangamServe</b> is the pipeline server app on your Mac. It reads nothing itself: CamGen and NaoMuse hand it what they capture, it describes each item with the model on your Mac, and places it with <i>your</i> Attention rules: <i>needs you</i>, <i>worth knowing</i> or the rest. Connect NaoMuse to it and your watchers' news goes through the same rules as CamGen's mail, Slack, X and news, and whatever needs you comes back here.</p>
+<div class="two">
+  <div class="card"><h4>1. Join SangamServe's mesh</h4><p>SangamServe owns your mesh now. In SangamServe open <b>Mesh and sites</b>. If this NaoMuse owns your mesh today, press <b>Make a take-over code</b>; otherwise make an invite for your space. In NaoMuse open <span class="path">Settings › Connections › Pipeline server</span>, paste it and press <b>Connect</b>. With a take-over code your devices stay in the mesh, SangamServe becomes its owner and this NaoMuse a member; SangamServe can remove any of them there.</p></div>
+  <div class="card"><h4>Your Attention rules</h4><p><span class="path">Pipeline server › Attention rules</span> lists your rules: switch one off, remove it, or add one (who it is from, what it mentions, which section, a tag). They are kept in your space on SangamServe, the same rules CamGen and SangamServe show, and nobody else's.</p></div>
+  <div class="card"><h4>A picture with each piece of news</h4><p>A watcher's form has <b>Keep a picture with each piece of news</b> (on for mail, chats and posts; off for news and pages). The part of the page it watches goes with the news, sealed in your space, so you can see how it looked where it came from.</p></div>
+  <div class="card"><h4>What comes back</h4><p>A <b>📥 Needs you</b> card on the Agent screen, a quiet toast, and the same news on your DriveGens. Each item is told once; the first connection only notes what is already there.</p></div>
+</div>
+<div class="two">
+  <div class="card"><h4>While this Mac is away</h4><p>A page watcher (a page and what to read there, no steps to click through) is also told to SangamServe. If NaoMuse is closed for a while, SangamServe runs it, from where NaoMuse got to, and gives it back when NaoMuse is open again. Watchers of mail and chats count as work: they stay on your own Macs.</p></div>
+  <div class="card"><h4>Away from home</h4><p>With your dark servers set up (<span class="path">Settings › Connections › Dark servers</span>), NaoMuse reaches SangamServe through your own relay when it can't reach it straight: sealed for the two of them, so the relay can't read it.</p></div>
+</div>
+<div class="warn"><b>Nothing is lost</b>When SangamServe can't be reached or is busy, what NaoMuse sends (news, pictures, rule changes) waits on this Mac and goes, in order, when it is back. The Pipeline server sheet says how many are waiting.</div>
+
+<h2 id="say">Things you can say</h2>
+<div class="two">
+  <div class="card"><h4>Make one</h4><p><q class="say">tell me when …</q> · <q class="say">keep an eye on …</q> · <q class="say">let me know when …</q> · <q class="say">notify me when …</q> · <q class="say">watch … for me</q></p></div>
+  <div class="card"><h4>See them</h4><p><q class="say">what are my watchers</q> · <q class="say">what am I watching</q> · <q class="say">what did my watchers see today</q></p></div>
+  <div class="card"><h4>Pause and resume</h4><p><q class="say">pause the Acme watcher</q> · <q class="say">stop watching Acme</q> · <q class="say">start watching Acme again</q></p></div>
+</div>
+
+<h2 id="privacy">Privacy and manners</h2>
+<ul>
+  <li>Watchers read with your sign-ins on your own Mac or Worker. What they see, their history and their CSV files stay there. Only the news itself goes to your own devices, sealed.</li>
+  <li>The SangamServe hive never sees what your watchers found. A phone notification says only “a watcher found something new”. Webhooks are the exception: what an outside service posts reaches the bee as it was sent.</li>
+  <li>Watchers that act on things ask first. Password, payment and one-time-code fields are never recorded or typed.</li>
+  <li>Be gentle with sites: checks have a little randomness, failures back off, and the X templates check every 30 minutes to start with. Some sites' terms don't allow automated reading; whether to watch them is your choice.</li>
+</ul>
+<p>Watchers are part of the agent: see also <a href="user-guide.html#agent">The agent: tasks for you</a> in the main guide, and <a href="scripts-and-tasks-guide.html">the scripts and tasks guide</a> for building your own tasks.</p>
+</main>
+</div>
+</body>
+</html>

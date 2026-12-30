@@ -1,0 +1,1388 @@
+{
+ "about": "What the apps can do and how, for “show me how to …”. Built from Bobworks/docs/know/know.json by its build.mjs: change it there.",
+ "items": [
+  {
+   "say": "Follows your pack: news and cameras in Basic, what needs you in Productive, your own rules and actions in Delight. A trial gives you Delight for some days, then says what it did. Moving down pauses the rest and deletes nothing; back again, you say how far back to read",
+   "how": [
+    "Muse Coach",
+    "Apps",
+    "Enter your invite code",
+    "In Sangam Lens: Admin, Feeds"
+   ],
+   "lesson": "cg-packs",
+   "title": "Basic, Productive, Delight"
+  },
+  {
+   "say": "Shows everything your feeds brought, newest first, just as it came, with no AI",
+   "how": [
+    "AI",
+    "Latest"
+   ],
+   "lesson": "cg-packs",
+   "title": "Basic, Productive, Delight"
+  },
+  {
+   "say": "Follows news sites, and pages you’re signed in to: Outlook, Teams, Slack, WhatsApp",
+   "how": [
+    "Admin",
+    "Feeds",
+    "+ Add a feed",
+    "Paste the address, or pick the app",
+    "Add"
+   ],
+   "lesson": "cg-rss-feed",
+   "title": "Follow a site with an RSS feed"
+  },
+  {
+   "say": "Follows your own files: a folder of PDFs, Word documents, PowerPoint slides, spreadsheets, logs. It reads the text and looks at each page, so words in pictures count too, and Why? shows the page an item came from",
+   "how": [
+    "Admin",
+    "Feeds",
+    "+ Add a feed",
+    "A file or folder on this Mac",
+    "Choose a folder…",
+    "Add"
+   ],
+   "lesson": "cg-file-feed",
+   "title": "Follow a folder of your own files"
+  },
+  {
+   "say": "Reads the photos, videos and recordings in a folder: the words on them, what is said, and what they show. Each keeps a snapshot as proof, and each kind of file has a recipe you can change",
+   "how": [
+    "Admin",
+    "Feeds",
+    "+ Add a feed",
+    "A file or folder on this Mac",
+    "How files are read…",
+    "Change or Copy a recipe"
+   ],
+   "lesson": "cg-file-media",
+   "title": "Read photos, videos and recordings"
+  },
+  {
+   "say": "Follows a table in a database, reading only: SQLite, PostgreSQL, MySQL",
+   "how": [
+    "Admin",
+    "Feeds",
+    "+ Add a feed",
+    "A database (read only)",
+    "Choose the file, or connect",
+    "Choose the table",
+    "Add"
+   ],
+   "lesson": "cg-database-feed",
+   "title": "Follow a table in a database"
+  },
+  {
+   "say": "Learns a new page or app window when you show it once",
+   "how": [
+    "Admin",
+    "Feeds",
+    "+ Add a feed",
+    "Teach me",
+    "Point at a row, its sender, its time",
+    "Add"
+   ],
+   "lesson": "cg-teach-me",
+   "title": "Teach Sangam Lens an app from pictures"
+  },
+  {
+   "say": "Watches cameras and tells you by your watch rules",
+   "how": [
+    "AI",
+    "Rules",
+    "+ New rule",
+    "Name it",
+    "What to look for",
+    "Save"
+   ],
+   "lesson": "cg-rule",
+   "title": "A rule: what to watch for, and what to do"
+  },
+  {
+   "say": "An alert says why it’s here, and a camera learns “not this”: see which past alerts a fix would have kept quiet, then choose",
+   "how": [
+    "The bell",
+    "Why? on an alert: its rule, what it went by, the camera",
+    "Not this…",
+    "Ignore this area, or Wait longer",
+    "To undo: Rules, the rule, Watch it again"
+   ],
+   "lesson": "cg-not-this",
+   "title": "Not this: teach a camera when an alert was wrong"
+  },
+  {
+   "say": "Says why an item is here, and learns from “it shouldn’t be”",
+   "how": [
+    "Today",
+    "Why? on the item",
+    "What should happen",
+    "See what would change",
+    "Save"
+   ],
+   "lesson": "cg-today",
+   "title": "Today in Sangam Lens, and one set of rules everywhere"
+  },
+  {
+   "say": "Keeps recordings, finds the moments, and saves the one you want",
+   "how": [
+    "Live",
+    "☰ on the picture",
+    "Segments",
+    "☆ Save",
+    "AI",
+    "Saved clips"
+   ],
+   "lesson": "cg-moments",
+   "title": "Recordings: find a moment and keep it"
+  },
+  {
+   "say": "Gives a phone a code to look in, with Sangam Glance",
+   "how": [
+    "Admin",
+    "Sites & phones",
+    "Make a phone code",
+    "Scan it with the phone"
+   ],
+   "lesson": "cg-private-viewer",
+   "title": "Try it: let one phone see your private stories"
+  },
+  {
+   "say": "Today: what needs you, what your cameras found, the news that matters, and the brief",
+   "how": [
+    "Today"
+   ],
+   "lesson": "cg-today",
+   "title": "Today in Sangam Lens, and one set of rules everywhere"
+  },
+  {
+   "say": "Your week under Today, each day opening into its line; AI has the Task mesh",
+   "how": [
+    "Today",
+    "Your week",
+    "Press a day",
+    "AI",
+    "Task mesh"
+   ],
+   "lesson": "cg-week",
+   "title": "Your week and the Task mesh in Sangam Lens"
+  },
+  {
+   "say": "Leaves what’s new as new: a page it read is marked unread again",
+   "how": [
+    "Runs by itself",
+    "The feed’s ▾ shows the check"
+   ],
+   "lesson": "cg-unread-check",
+   "title": "Reading leaves what’s new as new: the unread check"
+  },
+  {
+   "say": "Private stories stay apart and ask before opening",
+   "how": [
+    "AI",
+    "Stories",
+    "Mine (private)",
+    "Touch ID"
+   ],
+   "lesson": "cg-private-open",
+   "title": "Open Mine (private): it asks, or says why not"
+  },
+  {
+   "say": "Pauses the AI on one feed while it keeps collecting",
+   "how": [
+    "Admin",
+    "Feeds",
+    "Pause AI on the feed’s card"
+   ],
+   "lesson": "cg-ai-pause",
+   "title": "Pause the AI of one feed or camera"
+  },
+  {
+   "say": "Shows and changes what the AI is asked, with a lab to compare",
+   "how": [
+    "AI",
+    "Prompt lab",
+    "Change the words",
+    "Run on kept items",
+    "Compare"
+   ],
+   "lesson": "cg-prompt-lab",
+   "title": "The Prompt lab: tune what the model is asked"
+  },
+  {
+   "say": "Exports, imports and undoes your settings; moves them to a new Mac",
+   "how": [
+    "Admin",
+    "Your content",
+    "A passphrase",
+    "Export a package…",
+    "Import it on the new Mac"
+   ],
+   "lesson": "cg-content-files",
+   "title": "Your content files: export, import, Undo, edit by hand"
+  },
+  {
+   "say": "Locks down if another program touches your files; your phone ends it",
+   "how": [
+    "Runs by itself",
+    "Scan the code with your phone"
+   ],
+   "lesson": "cg-yc-lockdown",
+   "title": "Try it: Lockdown, and your phone ending it"
+  },
+  {
+   "say": "Done and Snooze on its Attention list",
+   "how": [
+    "Attention",
+    "✓ Done or ⏰ Snooze on a card"
+   ],
+   "lesson": "cg-attention-done",
+   "title": "Attention in Sangam Lens: Done and Snooze"
+  },
+  {
+   "say": "Searches everything it kept, by words or meaning",
+   "how": [
+    "AI",
+    "Search",
+    "Type a few words"
+   ],
+   "lesson": "cg-search",
+   "title": "Find anything Sangam Lens has read"
+  },
+  {
+   "say": "Groups faces and notices patterns",
+   "how": [
+    "Admin",
+    "Faces, or AI",
+    "Patterns"
+   ],
+   "lesson": "cg-faces-patterns",
+   "title": "People and patterns in Sangam Lens"
+  },
+  {
+   "say": "Sends a camera or the window to a TV",
+   "how": [
+    "Live",
+    "⎚ Cast to a TV",
+    "Pick the TV"
+   ],
+   "lesson": "cg-cast",
+   "title": "Send a camera or the window to a TV"
+  },
+  {
+   "say": "Entities on this Mac alone: people, places and plans joined, views you keep, and a map that tells no map service where you will be",
+   "how": [
+    "AI",
+    "Entities",
+    "Explore",
+    "On a map",
+    "Keep this view",
+    "Waiting on"
+   ],
+   "lesson": "cg-entities",
+   "title": "Entities in Sangam Lens, with or without SangamServe"
+  },
+  {
+   "say": "A site is rebuilt and its feed goes quiet? Lens finds the new places from items it knew, proves them, and asks you",
+   "how": [
+    "Admin",
+    "Feeds",
+    "This site changed",
+    "See it",
+    "Use the new way"
+   ],
+   "lesson": "cg-mend",
+   "title": "A site changed: let Sangam Lens repair the feed"
+  },
+  {
+   "say": "Cameras and feeds in one list: see how each is, pause it, open it",
+   "how": [
+    "Admin",
+    "Sources",
+    "Pause or Resume on a feed",
+    "Open, for its own page"
+   ],
+   "lesson": "cg-one-list",
+   "title": "Cameras and feeds in one list"
+  },
+  {
+   "say": "Take everything with you: every moment, picture, clip and recording as open files, in one press",
+   "how": [
+    "Admin",
+    "Settings",
+    "General",
+    "Take everything",
+    "Touch ID",
+    "Open Start here"
+   ],
+   "lesson": "cg-take-all",
+   "title": "Take everything with you, from Sangam Lens"
+  },
+  {
+   "say": "One Attention list: Done here is Done everywhere",
+   "how": [
+    "Attention",
+    "✓ Done or ⏰ Snooze on a card"
+   ],
+   "lesson": "ss-attention",
+   "title": "What needs you: Attention"
+  },
+  {
+   "say": "Follows your pack: on Basic the models wait and what arrives is kept. When the pack is back it reads new things and asks how much of the rest to read. Your watch rules run with Delight; Productive keeps them",
+   "how": [
+    "Overview",
+    "AI on this Mac"
+   ],
+   "lesson": "ss-pack",
+   "title": "SangamServe when your pack changes"
+  },
+  {
+   "say": "Your week in one row: meetings, bookings and your own plans; a day opens into its line, a trip runs across its days",
+   "how": [
+    "Console",
+    "Home",
+    "Your week",
+    "Press a day",
+    "Add a plan"
+   ],
+   "lesson": "ss-week",
+   "title": "Your week, each day opening into its line"
+  },
+  {
+   "say": "The Task mesh: everything you have to do, who it’s with, and what clashes, in one living picture",
+   "how": [
+    "Console",
+    "Task mesh",
+    "Press anything for Done, Snooze, Open and Why",
+    "As a list, for words"
+   ],
+   "lesson": "ss-task-mesh",
+   "title": "The Task mesh: how everything you have to do joins up"
+  },
+  {
+   "say": "Entities: people, places, numbers, flights and orders, joined across all your feeds. See how any two are connected",
+   "how": [
+    "Console",
+    "Entities",
+    "Explore",
+    "Same or not: say who is the same",
+    "Show me … related to …",
+    "How are they connected?"
+   ],
+   "lesson": "ss-entities",
+   "title": "Entities: the same person, number or place across your feeds"
+  },
+  {
+   "say": "Your own kinds of entities, attributes and relations, said in words or filled in, tried on your last week before you save",
+   "how": [
+    "Console",
+    "Entities",
+    "What to find",
+    "Add a kind of your own: say it in words, fill it in, or take one from schema.org’s list",
+    "Try on my last week",
+    "Save",
+    "Try it: made-up messages"
+   ],
+   "lesson": "ss-entities-play",
+   "title": "Your own kinds of entities, tried before you save"
+  },
+  {
+   "say": "Waiting on: who waits for you, who promised you something, and what is open with the people in your next meeting",
+   "how": [
+    "Console",
+    "Entities",
+    "Waiting on",
+    "Before what is next",
+    "Done, They did it, or Not yet",
+    "Open a person: what is open between you, and when you meet"
+   ],
+   "lesson": "ss-waiting",
+   "title": "Waiting on: who waits for you, and who owes you"
+  },
+  {
+   "say": "Rules on links: a flight that touches a meeting, one person asking twice, two feeds that disagree. Told as a card that goes away when it is no longer so",
+   "how": [
+    "Console",
+    "Entities",
+    "Rules",
+    "Which: what each finds now",
+    "Change its words, numbers or where it brings you",
+    "Try on my last week",
+    "Save"
+   ],
+   "lesson": "ss-link-rules",
+   "title": "Rules on links: what no single item can tell you"
+  },
+  {
+   "say": "A rule in your own words: the model on this Mac fills in the form, and you try it before you keep it. It can also write a draft that waits for your yes",
+   "how": [
+    "Console",
+    "Entities",
+    "Rules",
+    "A rule of your own",
+    "Write it for me, or fill it in",
+    "It brings you to: A draft for my yes",
+    "Add and try it",
+    "Save"
+   ],
+   "lesson": "ss-link-rules",
+   "title": "Rules on links: what no single item can tell you"
+  },
+  {
+   "say": "Contacts and guesses tell who is who: an unknown number gets its name. A guess is used only after you say it is right",
+   "how": [
+    "Console",
+    "Entities",
+    "Same or not",
+    "Your contacts: a vCard file, or this Mac’s Contacts",
+    "Guessed: Right or Wrong",
+    "Take them out"
+   ],
+   "lesson": "ss-contacts",
+   "title": "Your contacts help to tell who is who"
+  },
+  {
+   "say": "Your rules have the last word, and show what a change would move before you save",
+   "how": [
+    "Attention rules",
+    "+ New rule",
+    "Preview on recent items",
+    "Add",
+    "Save"
+   ],
+   "lesson": "ss-attention-rules",
+   "title": "Attention rules: your say in what needs you"
+  },
+  {
+   "say": "Mail can’t give orders: words aimed at your assistant, in a mail, a page or a sign a camera sees, are flagged, kept from every model, and nothing is proposed or drafted from them",
+   "how": [
+    "Runs by itself, in Lens, SangamServe and Stage",
+    "The item’s ⋯",
+    "Why is this here?",
+    "Attention rules",
+    "Dates and cards, to add phrases of your own"
+   ],
+   "lesson": "ss-orders",
+   "title": "Mail can’t give orders"
+  },
+  {
+   "say": "A short brief when you ask, and each morning and evening: every line opens what it came from, and nothing comes twice",
+   "how": [
+    "Attention rules",
+    "Dates and cards",
+    "Morning and evening times",
+    "Keep",
+    "Home"
+   ],
+   "lesson": "ss-brief-times",
+   "title": "A brief by itself, each morning and evening, with its sources"
+  },
+  {
+   "say": "Learns from “Not useful” on a line of the brief, and names what it nearly hid",
+   "how": [
+    "Home",
+    "Your brief",
+    "Not useful, or Ranked low, but close",
+    "Needs me"
+   ],
+   "lesson": "ss-brief-times",
+   "title": "A brief by itself, each morning and evening, with its sources"
+  },
+  {
+   "say": "Searches everything your space has seen",
+   "how": [
+    "Search",
+    "Type a few words"
+   ],
+   "lesson": "ss-search",
+   "title": "Search what your space has seen"
+  },
+  {
+   "say": "Chooses where each source may be processed: this Mac, your other Macs, or cloud",
+   "how": [
+    "Placement",
+    "The source’s row",
+    "Pick where"
+   ],
+   "lesson": "ss-placement",
+   "title": "Choose where things are processed"
+  },
+  {
+   "say": "Traces one item through every step",
+   "how": [
+    "Segments",
+    "Trace → on the item",
+    "Try a change on this item"
+   ],
+   "lesson": "ss-trace",
+   "title": "Trace: why an item is where it is"
+  },
+  {
+   "say": "Reads a news site by itself, with no other app open",
+   "how": [
+    "Feeds",
+    "Add a news feed",
+    "Paste the address",
+    "Look",
+    "Add"
+   ],
+   "lesson": "ss-own-feed",
+   "title": "Home, and a news feed of its own"
+  },
+  {
+   "say": "Follows a folder or a file on its own Mac, with no other app open: PDFs, Word, slides, spreadsheets and logs, read as text and by sight. Why? shows the page an item came from",
+   "how": [
+    "Feeds",
+    "Add files or a folder",
+    "Choose a folder…",
+    "Add"
+   ],
+   "lesson": "ss-file-feed",
+   "title": "Let SangamServe follow a folder"
+  },
+  {
+   "say": "Reads what is said and shown in a folder’s photos, videos and recordings, on its own Mac, by recipes all your apps share. Why? opens the snapshot",
+   "how": [
+    "Feeds",
+    "Add files or a folder",
+    "How files are read…",
+    "Change or Copy a recipe"
+   ],
+   "lesson": "ss-file-media",
+   "title": "Read photos, videos and recordings"
+  },
+  {
+   "say": "Follows a table in a database by itself, reading only: SQLite, PostgreSQL, MySQL",
+   "how": [
+    "Feeds",
+    "Add a database",
+    "Choose the file, or connect",
+    "Choose the table",
+    "Add"
+   ],
+   "lesson": "ss-database-feed",
+   "title": "Let SangamServe follow a database"
+  },
+  {
+   "say": "Says why an item is here, and learns from a mistake",
+   "how": [
+    "Attention",
+    "Why is this here?",
+    "What should happen",
+    "Save"
+   ],
+   "lesson": "ss-why",
+   "title": "Why is this here? Teach it from a mistake"
+  },
+  {
+   "say": "Pauses the AI of every app on the Mac",
+   "how": [
+    "Overview",
+    "Pause 1 h",
+    "Resume"
+   ],
+   "lesson": "ss-pause-ai",
+   "title": "Pause AI: your Mac back for a while"
+  },
+  {
+   "say": "A space for each person, with invites you can take back",
+   "how": [
+    "Mesh and sites",
+    "A person’s space",
+    "Make a space",
+    "Make an invite"
+   ],
+   "lesson": "ss-spaces",
+   "title": "A space for each person, and invites you take back"
+  },
+  {
+   "say": "Learns your apps’ own words: “not opened” means unread",
+   "how": [
+    "Under the hood",
+    "Teach marks",
+    "Type the words next to a name",
+    "Add"
+   ],
+   "lesson": "ss-teach-phrases",
+   "title": "Teach marks: phrases for a name"
+  },
+  {
+   "say": "A living background, and a menu that slides out of the way",
+   "how": [
+    "Settings",
+    "Moving background, or the pin in the menu"
+   ],
+   "lesson": "ss-settings",
+   "title": "The menu, the background and Settings"
+  },
+  {
+   "say": "Keeps its rules as a file you can read, change and undo",
+   "how": [
+    "Watch rules",
+    "As JSON…",
+    "Change it",
+    "Save",
+    "Undo the last change"
+   ],
+   "lesson": "ss-as-json",
+   "title": "Your rules as JSON: export, import, Undo"
+  },
+  {
+   "say": "Stories, playbooks and the Prompt lab",
+   "how": [
+    "Under the hood",
+    "Playbook lab, or Prompt lab"
+   ],
+   "lesson": "ss-labs",
+   "title": "Stories and the Prompt lab"
+  },
+  {
+   "say": "Take everything with you: all it keeps, as open files, in one press",
+   "how": [
+    "Console",
+    "Settings",
+    "Take everything with you",
+    "Touch ID",
+    "Open Start here, in Downloads"
+   ],
+   "lesson": "ss-take-all",
+   "title": "Take everything with you"
+  },
+  {
+   "say": "Share deliveries, school days and the door camera with the people at home, and nothing else",
+   "how": [
+    "Household",
+    "Join the household",
+    "Read exactly what they would see",
+    "Tick Deliveries, School or Door camera",
+    "Keep to me, for a surprise",
+    "In Sangam Stage: say “Show the household”"
+   ],
+   "lesson": "all-household",
+   "title": "Household: share the deliveries and school days, nothing else"
+  },
+  {
+   "say": "Opens on your day: one bar to ask, one place for what waits for your yes, your brief, what needs you and your week",
+   "how": [
+    "Home",
+    "☰ for the rest",
+    "Read it to me, or Settings › General › Say each brief by itself"
+   ],
+   "lesson": "nm-home",
+   "title": "Sangam Stage’s home: your day first"
+  },
+  {
+   "say": "Follows your pack: on Basic your past work opens and the assistant waits, Productive brings it back and asks before each thing it sends, posts or changes, and Delight lets you say “always”",
+   "how": [
+    "Open Sangam Stage",
+    "Agent",
+    "The line at the top says what waits"
+   ],
+   "lesson": "nm-pack",
+   "title": "Sangam Stage when your pack changes"
+  },
+  {
+   "say": "“Show me how to…”: the steps for anything your apps do, and the lesson for it",
+   "how": [
+    "Say “Show me how to pair my phone”",
+    "Read the steps",
+    "Open the lesson"
+   ],
+   "lesson": "nm-howto",
+   "title": "“Show me how to…”: ask Sangam Stage for the steps"
+  },
+  {
+   "say": "Shows everything it sets up after an install or update, in a popup you can make small",
+   "how": [
+    "Runs by itself",
+    "– makes it small",
+    "☰",
+    "What was set up"
+   ],
+   "lesson": "nm-setup-popup",
+   "title": "What is being set up, after installing or updating"
+  },
+  {
+   "say": "Talks, follows up, and forgets when you ask",
+   "how": [
+    "Agent",
+    "Ask anything",
+    "Ask again",
+    "Forget this conversation"
+   ],
+   "lesson": "nm-talk",
+   "title": "Talk with Sangam Stage’s assistant"
+  },
+  {
+   "say": "Listens to you and speaks its answer",
+   "how": [
+    "🎙, or say its name",
+    "“What time is it?”",
+    "Hear the answer"
+   ],
+   "lesson": "nm-speak",
+   "title": "Speak, and hear the answer"
+  },
+  {
+   "say": "What it did, and who said yes: every action, the words you agreed to, and any “always” you can take back",
+   "how": [
+    "Home",
+    "☰",
+    "What it did"
+   ],
+   "lesson": "nm-did",
+   "title": "What it did, and who said yes"
+  },
+  {
+   "say": "Sends a mail or message, after you see it and say yes",
+   "how": [
+    "“Email Sam saying…”",
+    "Read what it would send",
+    "Yes or No"
+   ],
+   "lesson": "nm-mail-ask",
+   "title": "Send a mail, after you say yes"
+  },
+  {
+   "say": "Joins a meeting with microphone and camera off, once you confirm",
+   "how": [
+    "Attention",
+    "Choreograph",
+    "Yes on “join it now?”",
+    "Confirm"
+   ],
+   "lesson": "nm-choreograph",
+   "title": "Choreograph: say yes or no to what your playbooks propose"
+  },
+  {
+   "say": "Rehearse a playbook before you switch it on: what it would have said, on your own items",
+   "how": [
+    "Attention",
+    "Choreograph",
+    "Playbooks",
+    "Rehearse"
+   ],
+   "lesson": "nm-choreograph",
+   "title": "Choreograph: say yes or no to what your playbooks propose"
+  },
+  {
+   "say": "Watches a page and tells you when it changes",
+   "how": [
+    "👁 Watchers",
+    "+ New watcher",
+    "Words appear on a web page",
+    "Check and save"
+   ],
+   "lesson": "nm-watch-page",
+   "title": "Let Sangam Stage watch a page for you"
+  },
+  {
+   "say": "Watches a folder or a file on this Mac and tells you what is new in it. Why? shows the page",
+   "how": [
+    "👁 Watchers",
+    "+ New watcher",
+    "What is in a file or folder",
+    "Choose a folder…",
+    "Add"
+   ],
+   "lesson": "nm-file-feed",
+   "title": "Watch what is in a folder"
+  },
+  {
+   "say": "Tells you what is in new photos, videos and voice notes of a folder, read by recipes you can change, export and import",
+   "how": [
+    "👁 Watchers",
+    "+ New watcher",
+    "What is in a file or folder",
+    "How files are read…",
+    "Change or Copy a recipe"
+   ],
+   "lesson": "nm-file-media",
+   "title": "Read photos, videos and recordings"
+  },
+  {
+   "say": "Watches a database for new rows, reading only: SQLite, PostgreSQL, MySQL",
+   "how": [
+    "👁 Watchers",
+    "+ New watcher",
+    "New rows in a database",
+    "Choose the file, or connect",
+    "Add"
+   ],
+   "lesson": "nm-database-feed",
+   "title": "Watch a database for new rows"
+  },
+  {
+   "say": "Shows slides on the wall, notes on your screen",
+   "how": [
+    "Settings",
+    "Mode: Stage",
+    "Present on another screen"
+   ],
+   "lesson": "nm-present",
+   "title": "Present on Stage, on another screen"
+  },
+  {
+   "say": "Keeps your own “never do this” rules",
+   "how": [
+    "Agent",
+    "Settings",
+    "Acting on pages",
+    "The site and the words",
+    "Never do this"
+   ],
+   "lesson": "nm-act-rules",
+   "title": "What Sangam Stage never does on a page"
+  },
+  {
+   "say": "Searches what it remembers",
+   "how": [
+    "Attention",
+    "🔍 Search"
+   ],
+   "lesson": "nm-search",
+   "title": "Search in Sangam Stage"
+  },
+  {
+   "say": "Runs a room with no network, by picture and sound",
+   "how": [
+    "Settings",
+    "Connections",
+    "Room without a network",
+    "Try it here"
+   ],
+   "lesson": "nm-room",
+   "title": "A room with no network (practice)"
+  },
+  {
+   "say": "Makes tasks of your own: describe, show, or edit the steps",
+   "how": [
+    "Agent",
+    "Library",
+    "+ New task",
+    "Next",
+    "Save"
+   ],
+   "lesson": "nm-own-task",
+   "title": "Make a task of your own"
+  },
+  {
+   "say": "Leads a presentation, moving on when you say “next”",
+   "how": [
+    "Scripts",
+    "Present",
+    "Say “next”"
+   ],
+   "lesson": "nm-script-next",
+   "title": "Let the assistant lead a presentation"
+  },
+  {
+   "say": "Runs a show across several Macs and screens",
+   "how": [
+    "Scripts",
+    "Show",
+    "Pick each screen"
+   ],
+   "lesson": "nm-show",
+   "title": "One show on several Macs"
+  },
+  {
+   "say": "Entities on the home page: who and what your items are about, and who waits for whom",
+   "how": [
+    "Menu",
+    "Entities",
+    "Explore",
+    "Waiting on"
+   ],
+   "lesson": "nm-home",
+   "title": "Sangam Stage’s home: your day first"
+  },
+  {
+   "say": "Asks before it shows slides handed to it, by Muse Coach or with Open With",
+   "how": [
+    "Flow, in Muse Coach: Show on Sangam Stage",
+    "Show it, or Show it and present…"
+   ],
+   "lesson": "nm-slides",
+   "title": "Slides handed to Sangam Stage"
+  },
+  {
+   "say": "Take your journal with you, as open files",
+   "how": [
+    "Settings",
+    "Assistant",
+    "Journal",
+    "Take it with you…",
+    "Touch ID",
+    "Open Start here"
+   ],
+   "lesson": "nm-journal-take",
+   "title": "Take your journal with you"
+  },
+  {
+   "say": "Sets everything up, one step at a time",
+   "how": [
+    "Apps",
+    "Enter your invite code",
+    "Set up",
+    "Pick your apps",
+    "Do the step it shows"
+   ],
+   "lesson": "mc-setup",
+   "title": "Set up your apps, one step at a time"
+  },
+  {
+   "say": "Installs Sangam Lens for anyone, and with an invite the apps your pack brings; a trial gives you everything for some days",
+   "how": [
+    "Apps",
+    "Install, on Sangam Lens",
+    "With a code: Use this code",
+    "Install, on the app’s card"
+   ],
+   "lesson": "mc-packs",
+   "title": "The apps your pack brings"
+  },
+  {
+   "say": "Lists every test Sangam Stage has, how each went last, and runs one or all",
+   "how": [
+    "Test",
+    "Sangam Stage in depth",
+    "Find a test",
+    "Run"
+   ],
+   "lesson": "mc-stage-tests",
+   "title": "Sangam Stage’s own tests, one by one"
+  },
+  {
+   "say": "Lessons where you can press anything",
+   "how": [
+    "Learn",
+    "A lesson",
+    "Coach me, or Run it"
+   ],
+   "lesson": "mc-learn",
+   "title": "Muse Coach: a lesson from start to finish"
+  },
+  {
+   "say": "Sangam Flow: see and change how an item is treated",
+   "how": [
+    "Flow",
+    "Pick a sample",
+    "Run it",
+    "Open a step",
+    "Change a rule",
+    "Compare"
+   ],
+   "lesson": "mc-flow",
+   "title": "Sangam Flow: from a mail list to what needs you"
+  },
+  {
+   "say": "Shows a Flow run as slides on Sangam Stage, in one press",
+   "how": [
+    "Flow",
+    "Choose an item",
+    "Run it",
+    "Show on Sangam Stage",
+    "In Stage: Show it, or Show it and present…"
+   ],
+   "lesson": "mc-flow",
+   "title": "Sangam Flow: from a mail list to what needs you"
+  },
+  {
+   "say": "Your own lessons, on a Mac or a phone",
+   "how": [
+    "Learn",
+    "My courses",
+    "New course",
+    "Add a step"
+   ],
+   "lesson": "mc-own-course",
+   "title": "Make your own course: steps, recording, export"
+  },
+  {
+   "say": "One invite code opens every Sangam app on this Mac",
+   "how": [
+    "Apps",
+    "Enter your invite code",
+    "Use this code"
+   ],
+   "lesson": "mc-invite",
+   "title": "Your invite code"
+  },
+  {
+   "say": "Shows your pack (Basic, Productive or Delight) and the content your apps use, and gets newer content",
+   "how": [
+    "Apps",
+    "Content pack",
+    "Check for a newer one"
+   ],
+   "lesson": "mc-content",
+   "title": "Your content pack"
+  },
+  {
+   "say": "Installs the apps on a Mac that is never online, and keeps it up to date: a stick with something newer is noticed, Weave sends only what changed, and it says when nothing new has come for two months",
+   "how": [
+    "Apps",
+    "No internet",
+    "Fill a folder for a stick, or Send by Weave",
+    "On the other Mac: Install, or Receive by Weave"
+   ],
+   "lesson": "mc-offline",
+   "title": "A Mac with no internet"
+  },
+  {
+   "say": "Sends the apps and the content straight to another Mac by direct Wi-Fi, Bluetooth or a cable, and the content by radio stick: no router, no internet, no camera; both compare six digits first, one Mac can do several in turn, and it is off again after",
+   "how": [
+    "Apps",
+    "No internet",
+    "Choose the way, the same on both Macs",
+    "On the other Mac: Receive",
+    "Here: Send",
+    "Compare the digits, press Yes on both"
+   ],
+   "lesson": "mc-direct",
+   "title": "Straight to another Mac: Wi-Fi, Bluetooth, cable or radio"
+  },
+  {
+   "say": "Installs, updates and repairs the apps, and says first what it would do",
+   "how": [
+    "Apps",
+    "The app’s button",
+    "Read what happens",
+    "Install"
+   ],
+   "lesson": "mc-apps",
+   "title": "Your Sangam apps: install, update, repair"
+  },
+  {
+   "say": "Lets your other devices run lessons on this Mac",
+   "how": [
+    "Devices",
+    "Remote",
+    "Paste an invite from SangamServe",
+    "Join"
+   ],
+   "lesson": "mc-remote-join",
+   "title": "Muse Coach joins your mesh, for your devices to command"
+  },
+  {
+   "say": "Tests every app before it’s published",
+   "how": [
+    "Test",
+    "Pick the features",
+    "Run"
+   ],
+   "lesson": "pa-publish-all",
+   "title": "Try it: publish every app, starting with PublishApps itself"
+  },
+  {
+   "say": "Invites people to your apps with the pack you choose, or a trial of Delight for some days, changes it later, and stops an invite",
+   "how": [
+    "PublishApps",
+    "Invites",
+    "A name",
+    "Pack, or Try Delight first",
+    "Make a code",
+    "Send it to them"
+   ],
+   "lesson": "pa-invites",
+   "title": "Invite someone"
+  },
+  {
+   "say": "Records a lesson while you do it",
+   "how": [
+    "Learn",
+    "My courses",
+    "New course",
+    "● Record by doing it",
+    "Stop recording"
+   ],
+   "lesson": "mc-record",
+   "title": "Muse Coach: record a lesson while you do it"
+  },
+  {
+   "say": "Set up parts that run by themselves, on your Mac or your own cloud machine, without Terminal",
+   "how": [
+    "Apps",
+    "Always on",
+    "Check this Mac",
+    "Tick what you want",
+    "Set up, then yes",
+    "Test, Stop or Take away at any time"
+   ],
+   "lesson": "mc-boxes",
+   "title": "Always on: parts that run by themselves"
+  },
+  {
+   "say": "Let Muse Coach connect your apps while you watch",
+   "how": [
+    "Apps",
+    "Set up",
+    "Connect them for me",
+    "Each app asks you first",
+    "Stop ends it at once"
+   ],
+   "lesson": "all-connect",
+   "title": "Watch Muse Coach connect your apps"
+  },
+  {
+   "say": "Reads the pages you choose in your own Chrome, in a background tab, for SangamServe",
+   "how": [
+    "Paste the pairing code",
+    "Pair",
+    "The page’s address",
+    "Add feed"
+   ],
+   "lesson": "cap-pair-read",
+   "title": "Sangam Capture: pair it, add a page, read it into SangamServe"
+  },
+  {
+   "say": "Never types, sends or marks anything as read",
+   "how": [
+    "Built in"
+   ],
+   "lesson": "cap-pair-read",
+   "title": "Sangam Capture: pair it, add a page, read it into SangamServe"
+  },
+  {
+   "say": "Sangam Glance looks into Lens with a code",
+   "how": [
+    "Lens: Admin",
+    "Sites & phones",
+    "Make a phone code",
+    "Scan it"
+   ],
+   "lesson": "cg-private-viewer",
+   "title": "Try it: let one phone see your private stories"
+  },
+  {
+   "say": "Sangam Drive pairs with SangamServe",
+   "how": [
+    "Settings",
+    "Connections",
+    "Pipeline server",
+    "Paste the code",
+    "Same six digits"
+   ],
+   "lesson": "nm-phone-pair",
+   "title": "Sangam Drive: pair the phone with SangamServe"
+  },
+  {
+   "say": "Drive reads short cards aloud and speaks the way",
+   "how": [
+    "“Take me home”",
+    "It says the route and each turn"
+   ],
+   "lesson": "nm-drive",
+   "title": "In the car: directions and short cards, read aloud"
+  },
+  {
+   "say": "Drive shows what’s next in your week, and the way there says how early or late you’ll be",
+   "how": [
+    "Dashboard",
+    "Widgets",
+    "What’s next",
+    "Way there, or say “Take me to my next plan”"
+   ],
+   "lesson": "nm-next-plan",
+   "title": "What’s next, on the drive screen"
+  },
+  {
+   "say": "Join a device with one code, and take it out again",
+   "how": [
+    "Mesh and sites",
+    "Make it",
+    "Pair with Touch ID",
+    "Paste the code there",
+    "Let it in"
+   ],
+   "lesson": "ss-pair",
+   "title": "Pair a device, confirmed with Touch ID"
+  },
+  {
+   "say": "Strangers learn nothing from your relay",
+   "how": [
+    "Built in"
+   ],
+   "lesson": "relay-strangers",
+   "title": "The relay: healthy for you, silent to strangers"
+  },
+  {
+   "say": "Messages wait for a device that’s away",
+   "how": [
+    "Built in",
+    "Hive shows what waits, never what it says"
+   ],
+   "lesson": "ss-hive-waits",
+   "title": "Messages wait for a device that’s away"
+  },
+  {
+   "say": "A second Mac takes on waiting work",
+   "how": [
+    "Helper Macs",
+    "Add a helper Mac",
+    "Paste the code on the other Mac",
+    "Same digits",
+    "Let it in"
+   ],
+   "lesson": "ss-helper",
+   "title": "A second Mac that helps: add it, pause it"
+  },
+  {
+   "say": "Your question goes to whichever of your Macs is free first",
+   "how": [
+    "Console: Helper Macs",
+    "Add a helper Mac, with the same reading model",
+    "On the other Mac: tick Answer its questions too",
+    "Here: tick Questions may go to a helper Mac"
+   ],
+   "lesson": "ss-best-mac",
+   "title": "The Mac that is free answers"
+  },
+  {
+   "say": "One list and one set of rules. Change a rule in either and the other follows. If both changed, you see both and choose.",
+   "how": [
+    "SangamServe: Mesh and sites",
+    "Pair with Touch ID",
+    "Lens: Admin",
+    "Settings",
+    "Pipeline server",
+    "Paste the code"
+   ],
+   "lesson": "cg-today",
+   "title": "Today in Sangam Lens, and one set of rules everywhere"
+  },
+  {
+   "say": "Watch rules, playbooks and prompt changes are one list each too. Turn a playbook off in one app and it’s off in both.",
+   "how": [
+    "Lens: AI",
+    "Rules, Choreograph, or Prompt lab",
+    "Change it",
+    "Keep both, if it asks"
+   ],
+   "lesson": "cg-kept-same",
+   "title": "Watch rules, playbooks and prompts: one list everywhere"
+  },
+  {
+   "say": "They take turns on this Mac’s AI model, with or without SangamServe. Your questions go first, and a big model is never loaded twice.",
+   "how": [
+    "Lens: Admin",
+    "Settings",
+    "AI",
+    "Take turns on this Mac’s model (on)"
+   ],
+   "lesson": "cg-one-queue",
+   "title": "One queue for this Mac’s AI model"
+  },
+  {
+   "say": "Focus: one switch for writing, driving or family. Only what you chose may interrupt you; the rest waits in its list and is counted.",
+   "how": [
+    "Lens: Today",
+    "Focus",
+    "Writing",
+    "What may interrupt…",
+    "Name the people and kinds that still may",
+    "Save"
+   ],
+   "lesson": "cg-focus",
+   "title": "Focus: one switch for what may interrupt you"
+  },
+  {
+   "say": "Stage shows the same list. Done in one is Done in the other.",
+   "how": [
+    "SangamServe: Mesh and sites",
+    "Pair with Touch ID",
+    "Stage: Settings",
+    "Connections",
+    "Pipeline server",
+    "Paste"
+   ],
+   "lesson": "nm-pair",
+   "title": "Pair Sangam Stage with SangamServe"
+  },
+  {
+   "say": "If both read the same thing, they offer to share one reading.",
+   "how": [
+    "The offer appears",
+    "Share it, or Not now"
+   ],
+   "lesson": "cg-sister-pool",
+   "title": "Try it: two of your apps read the same feed"
+  },
+  {
+   "say": "Two apps know the same folder? SangamServe reads it, once, and the others show what it found.",
+   "how": [
+    "Add the folder in both apps",
+    "SangamServe takes it over by itself",
+    "Attention, in any of them"
+   ],
+   "lesson": "all-one-reader",
+   "title": "Working together: one folder, one reader"
+  },
+  {
+   "say": "Lens notices, SangamServe decides, Stage tells you and acts on your yes.",
+   "how": [
+    "Muse Coach: Apps",
+    "Set up",
+    "Tick all three"
+   ],
+   "lesson": "setup-hive",
+   "title": "Connect Sangam Lens and Sangam Stage to SangamServe and its hive"
+  },
+  {
+   "say": "Sets them up, teaches them and tests them.",
+   "how": [
+    "Apps",
+    "Enter your invite code",
+    "Set up"
+   ],
+   "lesson": "mc-setup",
+   "title": "Set up your apps, one step at a time"
+  },
+  {
+   "say": "Deal with an item once, in whichever app is in front of you, and it’s dealt with in all",
+   "how": [
+    "Pair Sangam Lens and Sangam Stage with SangamServe",
+    "The item shows under Needs you in each",
+    "Press Done in one"
+   ],
+   "lesson": "all-one-item",
+   "title": "Working together: one item, three apps"
+  },
+  {
+   "say": "Start an item on your Mac and carry on in the car: it’s read to you, with the way there",
+   "how": [
+    "On any item: ⋯",
+    "Follow me",
+    "In the car: Read it to me, or say “Carry on where I left off”",
+    "Say “Done with that”"
+   ],
+   "lesson": "all-follow-me",
+   "title": "Follow me: start on the Mac, carry on in the car"
+  },
+  {
+   "say": "Ask any item why it’s here, and turn a mistake into a rule",
+   "how": [
+    "Why?",
+    "What should happen",
+    "See what would change",
+    "Save"
+   ],
+   "lesson": "ss-why",
+   "title": "Why is this here? Teach it from a mistake"
+  },
+  {
+   "say": "Run a mail, chat or page through all ten steps, change a rule, compare, save it with Undo",
+   "how": [
+    "Muse Coach: Flow",
+    "Pick a sample",
+    "Run it",
+    "Change a rule",
+    "Compare",
+    "Save"
+   ],
+   "lesson": "mc-flow",
+   "title": "Sangam Flow: from a mail list to what needs you"
+  }
+ ]
+}

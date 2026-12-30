@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sangam: everything meets here</title>
+<meta name="description" content="Sangam reads your mail, chats, news and cameras on your own Mac, joins what belongs together, and tells you what needs you.">
+<meta name="theme-color" content="#0f2126">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top"><img src="icon.svg" alt="" width="30" height="30">Sangam</a>
+  <nav aria-label="Sections"><a href="#apps">The apps</a><a href="#private">Privacy</a><a class="get" href="#install">Install</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <canvas id="river" aria-hidden="true"></canvas>
+  <div class="say">
+    <h1>Everything meets here.</h1>
+    <p>Mail, chats, news and cameras each tell you a piece. Sangam reads them on your Mac, joins the pieces, and tells you what they mean.</p>
+  </div>
+  <div class="pick" role="group" aria-label="Choose an example">
+    <button data-s="trip" aria-pressed="true">A flight moves</button>
+    <button data-s="door" aria-pressed="false">Someone’s at the gate</button>
+    <button data-s="promise" aria-pressed="false">Before a meeting</button>
+  </div>
+  <div class="stage">
+    <ul class="notes" id="notes">
+      <li><b>Mail</b><span>Flight 6E 482 now leaves at 09:40</span></li>
+      <li><b>Calendar</b><span>Client workshop, Pune, 11:00</span></li>
+      <li><b>WhatsApp</b><span>Asha: I’ll pick you up at 9</span></li>
+      <li><b>Slack</b><span>Workshop room is confirmed</span></li>
+    </ul>
+    <div class="answer" id="answer" aria-live="polite">
+      <h2>You’d land after the workshop starts</h2>
+      <p>The new flight lands at 11:25. The workshop is at 11:00, and Asha still expects you at 9.</p>
+      <div class="act"><button data-act>Write to Asha</button><span>Nothing is sent until you say yes</span></div>
+    </div>
+  </div>
+  <p class="made">The people and messages on this page are made up.</p>
+</section>
+
+<section class="apps" id="apps">
+  <div class="intro"><h2>Three apps, one memory of your day</h2>
+  <p>Use one alone or all together. Deal with something once, in whichever app is in front of you, and it’s dealt with in all of them.</p></div>
+
+  <article class="room lens">
+    <div class="text"><h3>Sangam Lens <em>watches</em></h3>
+      <p>It follows the pages you’re signed in to, the news you choose and your cameras. What it reads stays marked as unread.</p>
+      <p class="try">Press <b>Why?</b> on an item.</p></div>
+    <div class="demo" id="lens">
+      <div class="row"><i class="dot need"></i><div><b>Confirm the room category</b><small>Travel desk, in Work mail</small></div><button data-why="It asks you for something, and it’s due Friday at 09:30.">Why?</button></div>
+      <div class="row"><i class="dot cam"></i><div><b>A person by the garage</b><small>Driveway camera, 17:42</small></div><button data-why="Your rule “Driveway after dark” matched what the camera saw.">Why?</button></div>
+      <div class="row"><i class="dot"></i><div><b>Flooding closes the main highway</b><small>News, three sources told as one</small></div><button data-why="It’s on the way to your dinner with Meera.">Why?</button></div>
+      <p class="because" id="because" aria-live="polite">Every item can tell you why it’s here. If it shouldn’t be, say so and that becomes a rule.</p>
+    </div>
+  </article>
+
+  <article class="room serve">
+    <div class="text"><h3>SangamServe <em>joins</em></h3>
+      <p>It works out that the caller, the email and the booking belong to the same trip. Things due sooner sit nearer the middle, and clashes show in red.</p>
+      <p class="try">Point at a dot, or press it, to see what it’s joined to.</p></div>
+    <div class="demo mesh"><svg id="mesh" viewBox="0 0 560 380" role="group" aria-label="A made-up task mesh"></svg><p id="meshsay" aria-live="polite">Your day, as one picture.</p></div>
+  </article>
+
+  <article class="room talk">
+    <div class="text"><h3>Sangam Stage <em>speaks and acts</em></h3>
+      <p>Ask it aloud. It answers from what the others know, presents your slides, and does the task once you’ve agreed.</p>
+      <p class="try">Pick a question.</p></div>
+    <div class="demo chat"><div id="chat" aria-live="polite"><p class="it">Good afternoon. Two things need you.</p></div>
+      <div class="asks" id="asks"><button>What’s waiting on me?</button><button>Tell Asha I’m late</button><button>What’s next?</button></div></div>
+  </article>
+
+  <div class="along">
+    <p><b>Sangam Drive</b> takes your next plan to the car, and reads it to you.</p>
+    <p><b>Sangam Glance</b> lets a phone look in with a code you give it, and take back.</p>
+  </div>
+</section>
+
+<section class="private" id="private">
+  <h2>Your life isn’t our business</h2>
+  <dl>
+    <div><dt>Read on your Mac</dt><dd>Your items are read by models running on your own Mac. A cloud model is used only for sources you allow.</dd></div>
+    <div><dt>Your yes comes first</dt><dd>It can draft a message or prepare a task, and then it waits. You can see everything it did and who agreed to it.</dd></div>
+    <div><dt>Mail can’t give it orders</dt><dd>Text that tries to instruct your assistant is flagged and kept away from the models.</dd></div>
+    <div><dt>Leave any time</dt><dd>One press writes what it kept as open files that other programs can read.</dd></div>
+  </dl>
+</section>
+
+<section class="install" id="install">
+  <div><h2>Muse Coach sets it all up</h2>
+    <p>You download one app. It installs the others, keeps them up to date, and teaches you each feature by doing it with you.</p>
+    <button class="big" id="get" data-href="https://tqcunf3.130-210-34-116.sslip.io/get">Get Muse Coach for Mac</button>
+    <p id="getsay" class="small" aria-live="polite">For Macs with Apple silicon. Sangam is by invitation, so you’ll need an invite code.</p></div>
+  <ol>
+    <li><b>Open Muse Coach</b><span>Move it to Applications, then open it.</span></li>
+    <li><b>Enter your invite code</b><span>It belongs to you, and works for your Macs.</span></li>
+    <li><b>Choose your apps</b><span>Muse Coach installs them and connects them.</span></li>
+  </ol>
+</section>
+</main>
+<footer><img src="icon.svg" alt="" width="22" height="22"> Sangam is a Sanskrit word for the place where rivers meet.</footer>
+<script src="site.js"></script>
+</body>
+</html>

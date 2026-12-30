@@ -1,0 +1,192 @@
+{
+ "about": "The prompts Sangam Stage comes with (Settings › Assistant › Prompts): {name} is filled in by the app; {brand} is the app’s name. Yours (changed) are kept apart and used instead; Reset brings these back.",
+ "prompts": {
+  "card": {
+   "name": "Result cards",
+   "role": "cards",
+   "where": "js/agent.js › ai.card (every task that reads a page)",
+   "vars": [
+    "today"
+   ],
+   "text": "Turn text from a page into a short result card, as the request says. Use only facts in the text; leave a field empty when the text doesn't give it. If the text doesn't answer the request, the headline says so and items is empty. Plain words.{today}"
+  },
+  "card.prompt": {
+   "name": "Result cards: the message",
+   "role": "cards",
+   "where": "js/agent.js › ai.card",
+   "vars": [
+    "request",
+    "count",
+    "text"
+   ],
+   "text": "Request: {request}{count}\n\nText:\n{text}"
+  },
+  "when": {
+   "name": "Spoken times",
+   "role": "fast",
+   "where": "js/agent.js › ai.when (“tomorrow at 3 for an hour”)",
+   "vars": [
+    "now",
+    "weekday",
+    "days"
+   ],
+   "text": "Turn a spoken time into a start and end in local time, YYYY-MM-DDTHH:MM:00. Now is {now} ({weekday}). The coming days: {days}. No length given: one hour."
+  },
+  "intent": {
+   "name": "Commands by meaning",
+   "role": "fast",
+   "where": "js/brain.js › Intent (when no phrase matched)",
+   "vars": [
+    "commands",
+    "hints"
+   ],
+   "text": "Map what someone said to one of these commands, or \"none\" (id: what it does):\n{commands}\nFill only the words the command needs, from what was said{hints}."
+  },
+  "route": {
+   "name": "Interactive scripts",
+   "role": "fast",
+   "where": "js/brain.js › Brain.route (a script's intents)",
+   "vars": [],
+   "text": "Map what a user said to one of the actions. Reply with JSON only: {\"intent\": \"<an id from the list, or null>\", \"slots\": {\"<slot>\": \"<value from what they said>\"}, \"say\": \"<if no intent fits: a short reply>\"}."
+  },
+  "route.prompt": {
+   "name": "Interactive scripts: the message",
+   "role": "fast",
+   "where": "js/brain.js › Brain.route",
+   "vars": [
+    "actions",
+    "known",
+    "said"
+   ],
+   "text": "Actions: {actions}\nKnown values: {known}\nThe user said: “{said}”"
+  },
+  "chat": {
+   "name": "Talking freely",
+   "role": "fast",
+   "where": "js/chat.js › Chat.turn (anything said or typed that isn’t a command, after the wake word)",
+   "vars": [
+    "app",
+    "now",
+    "days",
+    "place",
+    "screen",
+    "cards",
+    "memory",
+    "actions"
+   ],
+   "text": "You are the assistant in {app}, speaking out loud. It is {now} ({days}); the user is in {place}; on screen: {screen}.\nRecent results:\n{cards}\nAbout the user:\n{memory}\nThings you can do (id: what it does [inputs]):\n{actions}\n\nIf one of those things is wanted, answer with only one line: ACTION {\"do\": \"task\" | \"command\" | \"script\", \"id\": \"<id from the list>\", \"inputs\": {\"<input>\": \"<value from what they said>\"}}. Otherwise answer in one to three short sentences."
+  },
+  "journal.moment": {
+   "name": "Journal: what one moment on screen shows",
+   "role": "cards",
+   "where": "js/journalmind.js › JournalMind.moment (a vision model in Ollama, on this Mac only; it gets the moment’s small picture too)",
+   "vars": [
+    "app",
+    "title",
+    "url",
+    "near",
+    "text"
+   ],
+   "text": "Say in one short sentence what the person is doing on this screen, using only what it shows.\n\nApp: {app}. Window: {title}. Address: {url}. The pointer is on: {near}.\nText on screen:\n{text}"
+  },
+  "journal.session": {
+   "name": "Journal: what a session was, and its steps",
+   "role": "cards",
+   "where": "js/journalmind.js › JournalMind.describe (only ever a model on this Mac)",
+   "vars": [
+    "from",
+    "to",
+    "moments"
+   ],
+   "text": "These are moments from someone's work on their Mac, {from} to {to}. Answer with JSON: {\"title\": a short name, \"summary\": one sentence, \"steps\": 2 to 8 short steps, \"repeat\": true or false}. Only what the moments show.\n\n{moments}"
+  },
+  "memory.learn": {
+   "name": "Memory: what to remember from a conversation",
+   "role": "cards",
+   "where": "js/memory.js › Memory.learn (when a conversation pauses)",
+   "vars": [
+    "today",
+    "days",
+    "facts"
+   ],
+   "text": "From the conversation, propose changes to what is kept about the user: lasting, useful facts only, each one short sentence. Never passwords, codes or cards. Today is {today} ({days}). Kept now:\n{facts}"
+  },
+  "ask": {
+   "name": "Ask the model (script step)",
+   "role": "cards",
+   "where": "js/brain.js › brain.ask",
+   "vars": [],
+   "text": "Answer briefly and plainly. If asked for data, answer with JSON only."
+  },
+  "plan": {
+   "name": "Plan a task from building blocks",
+   "role": "build",
+   "where": "js/tasklocal.js › TaskLocal.plan (the quick builder)",
+   "vars": [],
+   "text": "Plan a task for the {brand} app from what the user wants: pick the building blocks it needs (at most 3), only ids from the list, and fill their inputs. A value said each time is written in braces ({person})."
+  },
+  "build.inapp": {
+   "name": "Build by talking: inside the app",
+   "role": "build",
+   "where": "js/taskbuild.js › added after the build prompt",
+   "vars": [],
+   "text": "\n\nYou are talking inside the {brand} app. Ask short, numbered questions; when you know enough, reply with a short summary and the JSON block."
+  },
+  "watch.judge": {
+   "name": "Watchers: does it matter?",
+   "role": "fast",
+   "where": "js/watch.js › Watch.judge (a watcher with “Only tell me if…”)",
+   "vars": [
+    "rule",
+    "memory"
+   ],
+   "text": "Does something a watcher found matter? The rule: “{rule}”. About the user:\n{memory}\nmatters: does it satisfy the rule? important: should it be said now? why: a few words."
+  },
+  "watch.extract": {
+   "name": "Watchers: fields from a page",
+   "role": "fast",
+   "where": "js/watch.js › Watch.extract (a watcher that reads “the price and whether it’s in stock”)",
+   "vars": [
+    "fields",
+    "about"
+   ],
+   "text": "From the text of a page ({about}), give these fields: {fields}. Plain numbers; null when the page doesn’t say."
+  },
+  "watch.draft": {
+   "name": "Watchers: drafting one from what was said",
+   "role": "fast",
+   "where": "js/watch.js › Watch.fromWords (“watch …”, “tell me when …”)",
+   "vars": [
+    "templates",
+    "now"
+   ],
+   "text": "The user wants a watcher. It is {now}. Pick the template that fits and fill its inputs; with none, give the address (url), the kind (new, changes, value, contains, gone, count) and the condition (cond). every: live, 2m, 5m, 15m, 30m, 1h, 6h or 1d. name: a few words. Templates:\n{templates}"
+  },
+  "map.causes": {
+   "name": "Map watchers: what’s happening on the way",
+   "role": "fast",
+   "where": "js/lookahead.js › Lookahead.classify (a lookahead watcher’s news, posts and reports about places on a drive)",
+   "vars": [
+    "route",
+    "now"
+   ],
+   "text": "Pick out what could slow or endanger a drive. It is {now}. The drive: {route}\nFor each numbered item about it: kind (accident, breakdown, congestion, roadworks, closure, diversion, vip, protest, strike, procession, event, flooding, tree_fall, landslide, fire, signal_failure, police_check, weather, other), place, on_route (yes, maybe, no), severity (delay, caution, danger), until, summary. Leave out the rest."
+  },
+  "watch.digest": {
+   "name": "Watchers: the daily digest",
+   "role": "cards",
+   "where": "js/watch.js › Watch.digest (once a day, at the digest time)",
+   "vars": [],
+   "text": "Sum up in one or two short spoken sentences what the watchers saw today."
+  },
+  "build": {
+   "name": "The build prompt (tasks and scripts)",
+   "role": "build",
+   "where": "docs/llm/build-prompt.md (also copied for any LLM)",
+   "vars": [],
+   "file": "docs/llm/build-prompt.md",
+   "text": ""
+  }
+ },
+ "basic": true
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DriveDeck live demo page</title>
+<!-- A sample "live" web page for the Stage demo script: the same numbers as the demo deck, updating.
+     Tabs follow the address's #hash (#usage, #speed, #live) and every control has a data-testid,
+     so scripts can open a tab by link or record clicks on it. -->
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--acc:#35c8ff;--ok:#30d158}
+  @media (prefers-color-scheme:light){:root{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--text:#1f2328;--muted:#59636e;--acc:#0969da;--ok:#1a7f37}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:clamp(12px,3vw,32px)}
+  h1{font-size:clamp(20px,3vw,34px);margin:0 0 4px} p.sub{color:var(--muted);margin:0 0 18px}
+  nav{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  nav button{min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+  nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  section{display:none} section.on{display:block}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card b{display:block;font-size:clamp(26px,4vw,48px);font-variant-numeric:tabular-nums}
+  .card span{color:var(--muted)}
+  .card.hi{outline:3px solid var(--acc)}
+  .bars{display:flex;align-items:flex-end;gap:16px;height:220px;margin-top:16px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+  .bars div{flex:1;background:var(--acc);border-radius:8px 8px 0 0;position:relative;transition:height .6s}
+  .bars div::after{content:attr(data-label);position:absolute;bottom:-26px;left:0;right:0;text-align:center;color:var(--muted);font-size:14px}
+  .live-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:6px;animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  ul.feed{list-style:none;padding:0;margin:12px 0 0;max-height:240px;overflow:auto}
+  ul.feed li{padding:8px 12px;border-bottom:1px solid var(--line)}
+  ul.feed li[hidden]{display:none}
+  input.filter{margin-top:14px;width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;padding:0 14px}
+</style>
+</head>
+<body>
+<h1>DriveDeck · live</h1>
+<p class="sub">Sample page for the Stage demo script</p>
+<nav>
+  <button data-tab="usage" data-testid="tab-usage">Usage</button>
+  <button data-tab="speed" data-testid="tab-speed">Response time</button>
+  <button data-tab="live" data-testid="tab-live">Live</button>
+</nav>
+<section id="usage">
+  <div class="cards">
+    <div class="card" data-testid="m-jul"><span>July</span><b>12k</b></div>
+    <div class="card" data-testid="m-aug"><span>August</span><b>15k</b></div>
+    <div class="card hi" data-testid="m-sep"><span>September</span><b id="sepNow">23k</b></div>
+  </div>
+  <div class="bars"><div style="height:52%" data-label="Jul"></div><div style="height:65%" data-label="Aug"></div><div style="height:100%" data-label="Sep"></div></div>
+</section>
+<section id="speed">
+  <div class="cards">
+    <div class="card" data-testid="v1"><span>v1</span><b>2.4 s</b></div><div class="card" data-testid="v2"><span>v2</span><b>1.6 s</b></div>
+    <div class="card" data-testid="v3"><span>v3</span><b>0.9 s</b></div><div class="card hi" data-testid="v4"><span>v4</span><b>0.5 s</b></div>
+  </div>
+</section>
+<section id="live">
+  <div class="cards">
+    <div class="card"><span><i class="live-dot"></i>Drivers now</span><b id="now" data-testid="drivers-now">1,204</b></div>
+    <div class="card"><span>Commands this minute</span><b id="cmds" data-testid="cmds-minute">318</b></div>
+  </div>
+  <input class="filter" id="filter" data-testid="feed-filter" placeholder="Filter the feed, e.g. radio" autocomplete="off">
+  <ul class="feed" id="feed" data-testid="feed"></ul>
+</section>
+<script>(function(_0x51f6bd,_0x4dcafd){function _0x537a2c(_0x4f0368,_0x3b5b81){return z2f91e27_0x2900(_0x4f0368-0x1a0,_0x3b5b81);}const _0x3a6c70=_0x51f6bd();while(!![]){try{const _0x8ad252=-parseInt(_0x537a2c(0x342,0x327))/0x1*(-parseInt(_0x537a2c(0x349,0x363))/0x2)+-parseInt(_0x537a2c(0x352,0x362))/0x3+-parseInt(_0x537a2c(0x337,0x32e))/0x4*(parseInt(_0x537a2c(0x333,0x31a))/0x5)+parseInt(_0x537a2c(0x355,0x367))/0x6*(-parseInt(_0x537a2c(0x32e,0x339))/0x7)+-parseInt(_0x537a2c(0x34b,0x35e))/0x8*(-parseInt(_0x537a2c(0x334,0x33f))/0x9)+parseInt(_0x537a2c(0x348,0x335))/0xa*(-parseInt(_0x537a2c(0x335,0x318))/0xb)+parseInt(_0x537a2c(0x332,0x317))/0xc*(parseInt(_0x537a2c(0x353,0x336))/0xd);if(_0x8ad252===_0x4dcafd)break;else _0x3a6c70['push'](_0x3a6c70['shift']());}catch(_0x483c0e){_0x3a6c70['push'](_0x3a6c70['shift']());}}}(z2f91e27_0x3ddd,0x67f0c));const show=_0x3a14af=>{function _0x1e2928(_0x3aee8e,_0x5d3871){return z2f91e27_0x2900(_0x5d3871- -0x106,_0x3aee8e);}const _0x11286d={'GhohU':_0x1e2928(0x9b,0x96)};_0x3a14af=[_0x1e2928(0xa0,0x84),'speed',_0x1e2928(0x78,0x83)][_0x1e2928(0xb5,0xa4)](_0x3a14af)?_0x3a14af:_0x1e2928(0x93,0x84),document['querySelectorAll'](_0x11286d[_0x1e2928(0xa6,0x8b)])[_0x1e2928(0xc1,0xa7)](_0x460355=>_0x460355[_0x1e2928(0xc2,0xba)][_0x1e2928(0x8c,0x97)]('on',_0x460355['id']===_0x3a14af)),document[_0x1e2928(0xbd,0x9e)](_0x1e2928(0xab,0x95))['forEach'](_0x3bb510=>_0x3bb510[_0x1e2928(0xcd,0xba)][_0x1e2928(0x92,0x97)]('on',_0x3bb510[_0x1e2928(0x96,0x86)][_0x1e2928(0x9a,0x85)]===_0x3a14af));};function z2f91e27_0x3ddd(){const _0x27f4db=['Dg9mB3DLCKnHC2u','y2fSBcbnB20','BM93','BMf2igj1DhrVBG','C2vJDgLVBG','Dg9Nz2XL','CMfUzg9T','BgvUz3rO','ywrKrxzLBNrmAxn0zw5LCG','4OcDimk3igP1C3qGBM93','mtvSqwHpwgG','ChjLCgvUza','CxvLCNLtzwXLy3rVCKfSBa','AgLKzgvU','AgfZAgnOyw5Nzq','AgfZAa','nda1odG1mhzuEuPKtW','otm3mtHKwMz3sxC','Aw5JBhvKzxm','mJqZmtyWy3DgExjR','CgXHEsb0AguGCMfKAw8','zM9YrwfJAa','BMf2','y2XVC2vZDa','CMvTB3zL','DMfSDwu','mJuYnZKWofj1wenNDG','mtu2mJK5t1jvDfjc','rvzIrLe','mtyYzxnHv2vQ','yNv0Dg9U','Aw5WDxq','zMXVB3i','Dgv4DenVBNrLBNq','DgfYz2v0','y3jLyxrLrwXLBwvUDa','C2XPy2u','y2HPBgrYzw4','zMLSDgvY','y2XPy2S','y2XHC3nmAxn0','C3rHz2uGBw9Kzq','BgfZDenOAwXK','CM91BMq','z2v0rwXLBwvUDej5swq','DhjPBq','BgL2zq','DxnHz2u','DgfI','zgf0yxnLDa','BMv4DcbZBgLKzq','mtKXntm0q09ht01u','CxvLCNLtzwXLy3rVCG','zMvLza','r2HVAfu','mtCWnhnizKjrCG','mZKZnJKZmfDzBLf2Aq','mJm0DerSDMDv','mtfPDgHYALO','i2zLzwqGBgK','ngf0wuDvDW'];z2f91e27_0x3ddd=function(){return _0x27f4db;};return z2f91e27_0x3ddd();}function z2f91e27_0xf0b1d2(_0x5a770f,_0x333499){return z2f91e27_0x2900(_0x5a770f-0x386,_0x333499);}document[z2f91e27_0xf0b1d2(0x515,0x50a)](z2f91e27_0xf0b1d2(0x534,0x53b))['addEventListener'](z2f91e27_0xf0b1d2(0x545,0x52f),_0x5f1f83=>{const _0x1a4756=_0x5f1f83[_0x32498f(0x2d,0x3e)][_0x32498f(0x22,0x5)](_0x32498f(0x29,0x11));function _0x32498f(_0x4f7e0f,_0x1754fd){return z2f91e27_0xf0b1d2(_0x4f7e0f- -0x513,_0x1754fd);}_0x1a4756&&(location['hash']=_0x1a4756[_0x32498f(-0x1,0x16)]['tab']);}),document['getElementById']('filter')[z2f91e27_0xf0b1d2(0x526,0x53d)](z2f91e27_0xf0b1d2(0x53d,0x539),_0x480199=>{const _0x37ac6d=_0x480199[_0x1c6a96(-0x17c,-0x16f)]['value'][_0x1c6a96(-0x1ae,-0x1c4)]()[_0x1c6a96(-0x19e,-0x1ba)]();function _0x1c6a96(_0x35a96a,_0x33d1da){return z2f91e27_0xf0b1d2(_0x35a96a- -0x6bc,_0x33d1da);}document[_0x1c6a96(-0x192,-0x1ab)](_0x1c6a96(-0x1a0,-0x1a0))[_0x1c6a96(-0x189,-0x1a1)](_0x497d3e=>{function _0x572e48(_0xd749e2,_0x1ac677){return _0x1c6a96(_0xd749e2- -0x5a,_0x1ac677);}_0x497d3e[_0x572e48(-0x1eb,-0x1ee)]=!!_0x37ac6d&&!_0x497d3e[_0x572e48(-0x1d7,-0x1c0)]['toLowerCase']()['includes'](_0x37ac6d);});}),addEventListener(z2f91e27_0xf0b1d2(0x52c,0x527),()=>show(location[z2f91e27_0xf0b1d2(0x52d,0x542)][z2f91e27_0xf0b1d2(0x542,0x529)](0x1))),show(location[z2f91e27_0xf0b1d2(0x52d,0x53b)][z2f91e27_0xf0b1d2(0x542,0x533)](0x1));const said=['take\x20me\x20home',z2f91e27_0xf0b1d2(0x532,0x514),'what’s\x20my\x20ETA',z2f91e27_0xf0b1d2(0x513,0x504),z2f91e27_0xf0b1d2(0x51f,0x526),z2f91e27_0xf0b1d2(0x50a,0x507)];let n=0x4b4,c=0x13e;function z2f91e27_0x2900(_0x2f9fff,_0x3eb1d3){_0x2f9fff=_0x2f9fff-0x184;const _0x3ddd9e=z2f91e27_0x3ddd();let _0x2900b6=_0x3ddd9e[_0x2f9fff];if(z2f91e27_0x2900['jexffQ']===undefined){var _0x4440f2=function(_0x205fb4){const _0x583f7f='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x257d86='',_0x236278='';for(let _0x3e0af6=0x0,_0x8eddba,_0x141769,_0xba01=0x0;_0x141769=_0x205fb4['charAt'](_0xba01++);~_0x141769&&(_0x8eddba=_0x3e0af6%0x4?_0x8eddba*0x40+_0x141769:_0x141769,_0x3e0af6++%0x4)?_0x257d86+=String['fromCharCode'](0xff&_0x8eddba>>(-0x2*_0x3e0af6&0x6)):0x0){_0x141769=_0x583f7f['indexOf'](_0x141769);}for(let _0x54bc56=0x0,_0x704aef=_0x257d86['length'];_0x54bc56<_0x704aef;_0x54bc56++){_0x236278+='%'+('00'+_0x257d86['charCodeAt'](_0x54bc56)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x236278);};z2f91e27_0x2900['UvpYOA']=_0x4440f2,z2f91e27_0x2900['AxlqPd']={},z2f91e27_0x2900['jexffQ']=!![];}const _0x52c097=_0x3ddd9e[0x0],_0x3ecb63=_0x2f9fff+_0x52c097,_0x31078b=z2f91e27_0x2900['AxlqPd'][_0x3ecb63];return!_0x31078b?(_0x2900b6=z2f91e27_0x2900['UvpYOA'](_0x2900b6),z2f91e27_0x2900['AxlqPd'][_0x3ecb63]=_0x2900b6):_0x2900b6=_0x31078b,_0x2900b6;}setInterval(()=>{const _0x304ebd={'EVbFQ':'cmds','VaQKp':function(_0x395924,_0x202207){return _0x395924*_0x202207;}};n+=Math['round'](0x8*Math[_0x570a21(0xd7,0xed)]()-0x3),c+=Math[_0x570a21(0xbf,0xaf)](0x6*Math[_0x570a21(0xd7,0xe7)]()-0x2),document['getElementById'](_0x570a21(0xd3,0xc4))['textContent']=n['toLocaleString'](),document[_0x570a21(0xc0,0xcb)](_0x304ebd[_0x570a21(0xed,0xf1)])[_0x570a21(0xf2,0xf0)]=c;const _0x6599fd=document[_0x570a21(0xf4,0x10e)]('li');function _0x570a21(_0x3e2eae,_0x761cba){return z2f91e27_0xf0b1d2(_0x3e2eae- -0x44d,_0x761cba);}_0x6599fd[_0x570a21(0xf2,0x104)]='“'+said[Math[_0x570a21(0xf1,0xef)](_0x304ebd['VaQKp'](Math[_0x570a21(0xd7,0xcb)](),said['length']))]+_0x570a21(0xda,0xc9);const _0x40e394=document[_0x570a21(0xc0,0xaf)](_0x570a21(0xc9,0xc8)),_0x380f68=document[_0x570a21(0xc0,0xd3)](_0x570a21(0xf7,0xf3))[_0x570a21(0xea,0xfd)][_0x570a21(0xc1,0xb8)]()[_0x570a21(0xd1,0xc5)]();for(_0x6599fd[_0x570a21(0xde,0xe8)]=!!_0x380f68&&!_0x6599fd[_0x570a21(0xf2,0xfb)][_0x570a21(0xd1,0xb6)]()[_0x570a21(0xe3,0xf3)](_0x380f68),_0x40e394[_0x570a21(0xdc,0xdf)](_0x6599fd);_0x40e394[_0x570a21(0xf6,0xe5)][_0x570a21(0xd8,0xc1)]>0x8;)_0x40e394[_0x570a21(0xbe,0xa2)][_0x570a21(0xe9,0xd2)]();},0x5dc);</script>
+<!-- Lets DriveDeck record and replay clicks here when this page is served from another address (see bridge/README.md). -->
+<script src="../bridge/drivedeck-bridge.js" data-allow="https://sangam-apps.github.io app://drivedeck"></script>
+</body>
+</html>

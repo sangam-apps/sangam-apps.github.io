@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "about": "What counts as changing something, so the step waits for the person's approval. Clicking and reading alone never wait. A step changes something when its names match, or the target's words match, or the key is in keys. Regexes, case-blind.",
+ "names": ["send", "post", "submit", "delete", "remove", "reply", "publish", "pay", "buy", "confirm", "save", "archive", "tweet", "share", "forward"],
+ "words": ["send", "post", "submit", "delete", "remove", "reply", "publish", "pay", "buy now", "place order", "confirm", "forward", "share", "tweet", "connect", "accept", "unsubscribe"],
+ "keys": [
+  {"key": "Enter", "inField": true, "why": "Enter inside a message box or form sends or submits it."},
+  {"key": "Return", "inField": true, "why": "Return inside a message box or form sends or submits it."},
+  {"key": "Delete", "why": "Delete removes something."}
+ ]
+}

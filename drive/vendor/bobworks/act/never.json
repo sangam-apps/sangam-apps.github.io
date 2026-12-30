@@ -1,0 +1,40 @@
+{
+ "version": 1,
+ "about": "Never-do rules for acting apps: every app inherits them and may add its own. A rule refuses a step before it acts. A rule matches when its url pattern matches (or has none) AND every other part it names matches: target (the resolved name, regex), kind (the mark's kind), text (regex on the mark's words), href (regex on a link's address), key, do. Patterns are case-blind regexes.",
+ "rules": [
+  {
+   "id": "linkedin-no-profiles",
+   "url": "linkedin\\.com",
+   "do": "click",
+   "target": "profile|person|member|connection|name",
+   "why": "Never open a LinkedIn person's profile: a visit is seen by that person and the person never agreed to it."
+  },
+  {
+   "id": "linkedin-no-profiles-link",
+   "url": "linkedin\\.com",
+   "do": "click",
+   "kind": "link",
+   "text": "view profile|^\\s*[A-Z][a-z]+ [A-Z][a-z]+\\s*$",
+   "why": "Never open a LinkedIn person's profile (a link that is a person's name or says view profile)."
+  },
+  {
+   "id": "linkedin-no-profile-address",
+   "url": "linkedin\\.com",
+   "do": "click",
+   "href": "linkedin\\.com/(in|pub)/",
+   "why": "Never open a LinkedIn person's profile by its address (linkedin.com/in/…): the person would see the visit."
+  },
+  {
+   "id": "slack-no-escape",
+   "url": "slack\\.com",
+   "key": "Escape",
+   "why": "Escape in a Slack channel marks the whole channel read: never press it there."
+  },
+  {
+   "id": "no-mark-read",
+   "do": "click",
+   "target": "mark (as )?read|mark all (as )?read",
+   "why": "Never mark mail or chats as read: reading must not take away what is new (restore unread first, then ask)."
+  }
+ ]
+}
